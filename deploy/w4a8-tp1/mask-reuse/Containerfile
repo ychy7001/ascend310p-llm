@@ -1,0 +1,7 @@
+ARG BASE_IMAGE
+FROM ${BASE_IMAGE}
+COPY eager_mask_reuse.py /opt/qwen36/w4-mask-reuse/eager_mask_reuse.py
+COPY sitecustomize.py /c8bootstrap/sitecustomize.py
+ENV QWEN36_EAGER_MASK_REUSE=1
+LABEL io.meetai.optimization="eager-forward-mask-reuse" \
+      io.meetai.base.image-id="b381d8e5ed45c11633a7bd07a50a0f5fcf8cf71bc797f1b543d589ab07dd759d"
