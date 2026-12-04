@@ -125,6 +125,8 @@ class Qsa(nn.Module):
     def append_kv(self, kv: MainKV, start_pos: int, key: Tensor, value: Tensor) -> None:
         if not isinstance(kv, _CpuMainKV):
             raise TypeError("CPU main KV must be allocated by Qsa.new_state")
+        if type(start_pos) is not int or start_pos < 0:
+            raise ValueError("main KV start_pos must be a nonnegative integer")
         if start_pos != kv.length:
             raise ValueError(f"main KV append starts at {start_pos}, expected {kv.length}")
         shape = (len(key), self.kv_heads, self.dim)
@@ -133,12 +135,18 @@ class Qsa(nn.Module):
         page_shape = (len(kv.key_pages), PAGE_SIZE, self.kv_heads, self.dim)
         check_tensor("QSA key pages", kv.key_pages, torch.float16, page_shape)
         check_tensor("QSA value pages", kv.value_pages, torch.float16, page_shape)
-        check_tensor("QSA block table", kv.block_table, torch.int32, (1, kv.block_table.size(-1)))
+        if (kv.block_table.device.type != "cpu" or kv.block_table.dtype != torch.int32 or
+                kv.block_table.ndim != 2 or kv.block_table.shape[0] != 1):
+            raise TypeError("QSA block_table must be a CPU int32 [1, pages] tensor")
+        if kv.block_table.shape[1] != page_shape[0]:
+            raise ValueError("QSA block_table length must equal allocated page count")
         table = kv.block_table[0]
         end = start_pos + len(key)
+        if end > len(table) * PAGE_SIZE:
+            raise ValueError("main KV capacity exceeded")
         used_pages = table[:(end + PAGE_SIZE - 1) // PAGE_SIZE]
-        if (end > len(table) * PAGE_SIZE or (used_pages < 0).any() or
-                (used_pages >= page_shape[0]).any() or len(used_pages.unique()) != len(used_pages)):
+        if ((used_pages < 0).any() or (used_pages >= page_shape[0]).any() or
+                len(used_pages.unique()) != len(used_pages)):
             raise ValueError("main KV has insufficient capacity or an invalid block table")
         positions = torch.arange(start_pos, end)
         page, offset = table[positions // PAGE_SIZE].long(), positions % PAGE_SIZE
@@ -160,16 +168,46 @@ class Qsa(nn.Module):
         value = self.v_proj(hidden).reshape_as(key)
         self.append_kv(state.kv, step.start_pos, key, value)
         selection = self.indexer.select(hidden, rope, step, state.index)
+        check_tensor("QSA group indices", selection.group_indices, torch.int32,
+                     (count, self.indexer.group_budget))
+        check_tensor("QSA group counts", selection.group_counts, torch.int32, (count,))
+        check_tensor("QSA tail starts", selection.tail_starts, torch.int32, (count,))
+        check_tensor("QSA tail counts", selection.tail_counts, torch.int32, (count,))
 
         kv = state.kv
+        if not isinstance(kv, _CpuMainKV) or kv.length != step.start_pos + count:
+            raise ValueError("main KV length does not match the QSA step")
+        if (kv.block_table.device.type != "cpu" or kv.block_table.dtype != torch.int32 or
+                kv.block_table.ndim != 2 or kv.block_table.shape[0] != 1 or
+                kv.block_table.shape[1] != len(kv.key_pages)):
+            raise TypeError("QSA block_table must be CPU int32 [1, allocated pages]")
+        table = kv.block_table[0]
+        end_pos = step.start_pos + count
+        visible_pages = table[:(end_pos + PAGE_SIZE - 1) // PAGE_SIZE]
+        if ((visible_pages < 0).any() or (visible_pages >= len(kv.key_pages)).any() or
+                len(visible_pages.unique()) != len(visible_pages)):
+            raise ValueError("QSA block_table contains invalid or duplicate page IDs")
         ratio = self.indexer.ratio
         slots = torch.arange(ratio)
         head_map = torch.arange(self.q_heads) // (self.q_heads // self.kv_heads)
         out = []
         for row, (groups, tail, tail_count) in enumerate(zip(selection.group_counts.tolist(),
                 selection.tail_starts.tolist(), selection.tail_counts.tolist())):
-            grouped = selection.group_indices[row, :groups, None] * ratio + slots
+            if groups < 0 or groups > self.indexer.group_budget:
+                raise ValueError("QSA indexer returned invalid group count")
+            selected_groups = selection.group_indices[row, :groups]
+            if ((selected_groups < 0).any() or (selected_groups >= (step.start_pos + row + 1) // ratio).any() or
+                    len(selected_groups.unique()) != groups):
+                raise ValueError("QSA indexer selected invalid compression groups")
+            visible_end = step.start_pos + row + 1
+            expected_tail = visible_end // ratio * ratio
+            expected_count = visible_end % ratio
+            if tail != expected_tail or tail_count != expected_count:
+                raise ValueError("QSA indexer returned an invalid causal tail")
+            grouped = selected_groups[:, None] * ratio + slots
             positions = torch.cat((grouped.flatten(), torch.arange(tail, tail + tail_count)))
+            if (positions >= visible_end).any():
+                raise ValueError("QSA selection includes a future KV token")
             pages, offsets = kv.block_table[0, positions // PAGE_SIZE].long(), positions % PAGE_SIZE
             keys = kv.key_pages[pages, offsets][:, head_map].float()
             values = kv.value_pages[pages, offsets][:, head_map].float()

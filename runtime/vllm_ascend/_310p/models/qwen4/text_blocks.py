@@ -31,6 +31,7 @@ class RMSNorm(nn.Module):
         self.group_size = group_size
 
     @torch.no_grad()
+    @torch.no_grad()
     def forward(self, x: Tensor) -> Tensor:
         grouped = x.float().unflatten(-1, (-1, self.group_size))
         normalized = grouped * (grouped.square().mean(-1, keepdim=True) + self.eps).rsqrt()
