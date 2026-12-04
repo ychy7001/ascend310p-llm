@@ -24,6 +24,10 @@ from vllm_ascend._310p.models.qwen4.ple_mmap import (
     PleShardUnavailableError,
     qwen4_ngram_row_ids,
 )
+from vllm_ascend._310p.models.qwen4.ple_memory_bench import (
+    PleRowReader,
+    STRATEGIES,
+)
 
 
 def _config() -> dict:
@@ -154,6 +158,43 @@ class LazyPleEmbeddingTest(unittest.TestCase):
                 raise RuntimeError("probe failure")
         self.assertEqual(store.mapped_shards, ())
 
+
+class PleMemoryStrategyTest(unittest.TestCase):
+    def test_all_strategies_return_identical_rows(self) -> None:
+        with tempfile.TemporaryDirectory() as temp_dir:
+            path = Path(temp_dir) / "weights.safetensors"
+            name = (
+                "model.language_model.layers.1.ple.ple_embedding.ngram_embedding."
+                "shard_0.weight"
+            )
+            rows = 32768
+            payload = b"".join(struct.pack("<128H", *([row % 65536] * 128)) for row in range(rows))
+            _write_safetensors(path, {name: ([rows, 128], payload)})
+            from vllm_ascend._310p.models.qwen4.ple_mmap import read_safetensors_header
+
+            header, data_start = read_safetensors_header(path)
+            expected = struct.pack("<128H", *([4097] * 128))
+            for strategy in STRATEGIES:
+                reader = PleRowReader(
+                    path,
+                    header,
+                    data_start,
+                    [0],
+                    rows,
+                    4 * 1024 * 1024,
+                    strategy,
+                )
+                try:
+                    self.assertEqual(reader.row(4097), expected, strategy)
+                    self.assertEqual(
+                        reader.row(20000),
+                        struct.pack("<128H", *([20000] * 128)),
+                        strategy,
+                    )
+                    if strategy == "madv_dontneed":
+                        self.assertEqual(len(reader.segment_lru), 1)
+                finally:
+                    reader.close()
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
