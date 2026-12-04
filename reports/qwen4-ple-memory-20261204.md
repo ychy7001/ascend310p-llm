@@ -11,6 +11,12 @@
 - **[E2 配置/文件证据]** 文件 SHA-256 为 `8c92922add67a7155277f19a690a2c55714d8076cacfee9d773be4a81c1d8980`，大小 3,840,087,952 bytes，只含 shard 0..11。未覆盖其余 116 个 shard，结论不能外推成全量 PLE 验收。
 - **[E3 推断]** 在真实 tokenizer row 序列可复现前，pread 有界缓存是驻留上限最明确的候选；`MADV_DONTNEED` 是保留 mmap 接口时限制映射 RSS 的办法。当前结果不支持直接把任一策略定为生产默认。
 
+## 阶段性决策（2026-12-04）
+
+- 本阶段保留**普通 mmap**与 **`MADV_RANDOM`**两种候选，不引入有界 pread 缓存作为生产路径。
+- **不依据本报告的 UTF-8 字节近似实验决定生产策略**。主口径只是弱近似，`MADV_RANDOM` 的低读入量同时依赖重复行命中与页缓存状态，样本不足以支撑默认值。
+- 后续用官方 Qwen4 tokenizer、真实 N-gram 索引和中英代码语料复测，并区分冷/热缓存、RSS/PSS、系统页缓存与实际磁盘读取，再选型。
+
 ## 方法
 
 新增 `runtime/vllm_ascend/_310p/models/qwen4/ple_memory_bench.py`，不改 `ple_mmap.py` 行为。四策略使用同一批 safetensors row 地址：
