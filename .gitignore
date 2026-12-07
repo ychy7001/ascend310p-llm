@@ -333,3 +333,6 @@ kernel_details*.csv*
 op_summary_*.csv*
 task_time.csv
 *-rows.jsonl
+
+# Task records live in the workspace ../tasks/, never in this repo
+tasks/
