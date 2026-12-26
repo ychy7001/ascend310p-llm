@@ -1,0 +1,1060 @@
+{
+  "gdn-whole-tp1": {
+    "k": 0,
+    "raw": "7de084638a54d70ad7f4683b19beef9d19bb3d732a70daf7973fe2e88f84fe68",
+    "runtime": {
+      "closest": "7d398f231293b06b4b399a00581e9e2884b2d134",
+      "digest": "4616c1648318f6cb2f679d49bf37a03c18552fb128d7a0bc123108b7362cc173",
+      "files": 23,
+      "unmatched": [
+        "decode_graph.py",
+        "decode_native.py",
+        "decode_ops.py",
+        "decode_pages.py",
+        "engine_backend.py",
+        "engine_config.py",
+        "engine_prefill.py",
+        "engine_schedule.py",
+        "engine_worker.py"
+      ]
+    },
+    "sources": "f7e46a111c24e55cf9992a500cc0e53801439d9d8c44a4d61e9ac302ee43d1a5",
+    "tp": 1,
+    "windows": [
+      {
+        "input": 4096,
+        "mode": "base",
+        "output": 32,
+        "prompt": "30229992e712236f53494d95a62899c1cf6237939097540e5145519f6f855ed1",
+        "seconds": [
+          [
+            3.5732343196868896,
+            1.9225354613736272,
+            5.4957912638783455
+          ],
+          [
+            3.57163667678833,
+            1.9224853198975325,
+            5.4942323025316
+          ]
+        ]
+      },
+      {
+        "input": 4096,
+        "mode": "whole",
+        "output": 32,
+        "prompt": "30229992e712236f53494d95a62899c1cf6237939097540e5145519f6f855ed1",
+        "seconds": [
+          [
+            3.5399222373962402,
+            1.9224815955385566,
+            5.462593135423958
+          ],
+          [
+            3.5336081981658936,
+            1.922072815708816,
+            5.455793553031981
+          ]
+        ]
+      },
+      {
+        "input": 7936,
+        "mode": "base",
+        "output": 32,
+        "prompt": "b3e173b321e5745969616dc9bfec46863da696a350ed12860e0a4f5caf9a34bc",
+        "seconds": [
+          [
+            7.063398599624634,
+            1.9248540354892612,
+            8.988406334072351
+          ],
+          [
+            7.0619635581970215,
+            1.9241023436188698,
+            8.985955549404025
+          ]
+        ]
+      },
+      {
+        "input": 7936,
+        "mode": "whole",
+        "output": 32,
+        "prompt": "b3e173b321e5745969616dc9bfec46863da696a350ed12860e0a4f5caf9a34bc",
+        "seconds": [
+          [
+            6.989798545837402,
+            1.9254127545282245,
+            8.915211087092757
+          ],
+          [
+            6.993020057678223,
+            1.924743227660656,
+            8.917698436416686
+          ]
+        ]
+      }
+    ]
+  },
+  "gdn-whole-tp2": {
+    "k": 0,
+    "raw": "fee426961cf00587229ef1cc3a36db2508560d18f0933d20290f89f2f953bbaa",
+    "runtime": {
+      "closest": "7d398f231293b06b4b399a00581e9e2884b2d134",
+      "digest": "4616c1648318f6cb2f679d49bf37a03c18552fb128d7a0bc123108b7362cc173",
+      "files": 23,
+      "unmatched": [
+        "decode_graph.py",
+        "decode_native.py",
+        "decode_ops.py",
+        "decode_pages.py",
+        "engine_backend.py",
+        "engine_config.py",
+        "engine_prefill.py",
+        "engine_schedule.py",
+        "engine_worker.py"
+      ]
+    },
+    "sources": "6adc4092995417febcae314378e8ca19e43d1699b0f3816bd7bcb526b0eba150",
+    "tp": 2,
+    "windows": [
+      {
+        "input": 4096,
+        "mode": "base",
+        "output": 32,
+        "prompt": "30229992e712236f53494d95a62899c1cf6237939097540e5145519f6f855ed1",
+        "seconds": [
+          [
+            2.111788511276245,
+            1.6176213873550296,
+            3.729229575023055
+          ],
+          [
+            2.111905574798584,
+            1.6128025343641639,
+            3.724900924600661
+          ]
+        ]
+      },
+      {
+        "input": 4096,
+        "mode": "whole",
+        "output": 32,
+        "prompt": "30229992e712236f53494d95a62899c1cf6237939097540e5145519f6f855ed1",
+        "seconds": [
+          [
+            2.0887136459350586,
+            1.61296880338341,
+            3.7015931885689497
+          ],
+          [
+            2.0898499488830566,
+            1.619036726653576,
+            3.7087326487526298
+          ]
+        ]
+      },
+      {
+        "input": 4096,
+        "mode": "joined",
+        "output": 32,
+        "prompt": "30229992e712236f53494d95a62899c1cf6237939097540e5145519f6f855ed1",
+        "seconds": [
+          [
+            2.0745608806610107,
+            1.6171398609876633,
+            3.6914589814841747
+          ],
+          [
+            2.075976610183716,
+            1.6193836154416203,
+            3.69521077722311
+          ]
+        ]
+      },
+      {
+        "input": 7936,
+        "mode": "base",
+        "output": 32,
+        "prompt": "b3e173b321e5745969616dc9bfec46863da696a350ed12860e0a4f5caf9a34bc",
+        "seconds": [
+          [
+            4.4054481983184814,
+            1.621535625308752,
+            6.02672391757369
+          ],
+          [
+            4.409406423568726,
+            1.6262381933629513,
+            6.035511419177055
+          ]
+        ]
+      },
+      {
+        "input": 7936,
+        "mode": "whole",
+        "output": 32,
+        "prompt": "b3e173b321e5745969616dc9bfec46863da696a350ed12860e0a4f5caf9a34bc",
+        "seconds": [
+          [
+            4.377827882766724,
+            1.6262546461075544,
+            6.003903461620212
+          ],
+          [
+            4.369678258895874,
+            1.620895373634994,
+            5.990552197210491
+          ]
+        ]
+      },
+      {
+        "input": 7936,
+        "mode": "joined",
+        "output": 32,
+        "prompt": "b3e173b321e5745969616dc9bfec46863da696a350ed12860e0a4f5caf9a34bc",
+        "seconds": [
+          [
+            4.341541051864624,
+            1.6283879987895489,
+            5.970318192616105
+          ],
+          [
+            4.341768980026245,
+            1.7051948113366961,
+            6.046907146461308
+          ]
+        ]
+      },
+      {
+        "input": 16320,
+        "mode": "base",
+        "output": 32,
+        "prompt": "48abeec97f24ca5ba1b6fc03f86eac241037ab2a9074ea8511311f3815130eb4",
+        "seconds": [
+          [
+            9.670665979385376,
+            1.6272383071482182,
+            11.297890800982714
+          ],
+          [
+            9.672850131988525,
+            1.7106154393404722,
+            11.383312398567796
+          ]
+        ]
+      },
+      {
+        "input": 16320,
+        "mode": "whole",
+        "output": 32,
+        "prompt": "48abeec97f24ca5ba1b6fc03f86eac241037ab2a9074ea8511311f3815130eb4",
+        "seconds": [
+          [
+            9.55147910118103,
+            1.6268530143424869,
+            11.17826063092798
+          ],
+          [
+            9.555090188980103,
+            1.621759271249175,
+            11.176738617941737
+          ]
+        ]
+      },
+      {
+        "input": 16320,
+        "mode": "joined",
+        "output": 32,
+        "prompt": "48abeec97f24ca5ba1b6fc03f86eac241037ab2a9074ea8511311f3815130eb4",
+        "seconds": [
+          [
+            9.494436979293823,
+            1.6230718828737736,
+            11.117388199083507
+          ],
+          [
+            9.493757724761963,
+            1.6200523860752583,
+            11.11374804098159
+          ]
+        ]
+      }
+    ]
+  },
+  "kit41": {
+    "extra": [],
+    "k": 1,
+    "prompt": "8587c7b468103fb28000b06de4cc1dd0912428bc1fad010dc2391827d54853aa",
+    "raw": "b9d3c5942754af1ac68208c693a5a48d31539a34feb82b1e61d9b49f51f38745",
+    "runtime": {
+      "closest": "e7fc6265bae6acf812a17ca2950c096cedd5874d",
+      "digest": "0b4c2859f232c6b4a913773137a45c7f383a68c46f3d8d45d2a7298a533037c9",
+      "files": 19,
+      "unmatched": [
+        "decode_merge.py"
+      ]
+    },
+    "samples": [
+      [
+        1,
+        0.8906072080135345,
+        2.091025108471513
+      ],
+      [
+        2,
+        1.270656661130488,
+        3.594249425455928
+      ],
+      [
+        4,
+        1.7120669772848487,
+        6.059998658485711
+      ],
+      [
+        8,
+        2.5756142055615783,
+        9.735175486654043
+      ],
+      [
+        8,
+        2.5118929892778397,
+        9.668017719872296
+      ]
+    ],
+    "sources": "b507293751f3fda51b831b373a4644e4143e6d8320921a3595134576decb356d",
+    "tp": 1
+  },
+  "kit81": {
+    "extra": [
+      1.5497076278552413,
+      1.5463403146713972
+    ],
+    "k": 1,
+    "prompt": "8587c7b468103fb28000b06de4cc1dd0912428bc1fad010dc2391827d54853aa",
+    "raw": "aedb18906787f2364d9f454dfd8929d40f11c25205880730d12faf760ae10cf5",
+    "runtime": {
+      "closest": "e7fc6265bae6acf812a17ca2950c096cedd5874d",
+      "digest": "0b4c2859f232c6b4a913773137a45c7f383a68c46f3d8d45d2a7298a533037c9",
+      "files": 19,
+      "unmatched": [
+        "decode_merge.py"
+      ]
+    },
+    "samples": [
+      [
+        1,
+        0.7190070692449808,
+        1.3532084235921502
+      ],
+      [
+        2,
+        0.9592873007059097,
+        2.2121641067788005
+      ],
+      [
+        4,
+        1.2510561728850007,
+        3.5663647782057524
+      ],
+      [
+        8,
+        1.6626965049654245,
+        5.484508001245558
+      ],
+      [
+        8,
+        1.6452003931626678,
+        5.453117941506207
+      ]
+    ],
+    "sources": "d956c617aa0af9d9151114c8df3b52dc45c848163cadfb24438439ea3b668e94",
+    "tp": 2
+  },
+  "old40": {
+    "extra": [],
+    "k": 0,
+    "prompt": "8587c7b468103fb28000b06de4cc1dd0912428bc1fad010dc2391827d54853aa",
+    "raw": "33b2982db90a1a636ce7d9e0a7673faecc0d94c574ecebdf117dcc6d4caa1456",
+    "runtime": {
+      "closest": "ed2e06c33ff9beccc3687e4a1cb08840ed7646da",
+      "digest": "7bdfc56958176eeb00dd326d1ccfbea022dd144bcc605e388d0dfc797f3d052d",
+      "files": 17,
+      "unmatched": []
+    },
+    "samples": [
+      [
+        1,
+        1.6332943141460419,
+        2.84348310995847
+      ],
+      [
+        2,
+        1.820681638084352,
+        4.146668312139809
+      ],
+      [
+        4,
+        2.1510772947221994,
+        6.485625736415386
+      ],
+      [
+        8,
+        2.7510442212224007,
+        9.903050504624844
+      ],
+      [
+        8,
+        2.726032702252269,
+        9.879648076370358
+      ]
+    ],
+    "sources": "1e9c9a4bcf30d011a14d104ebf5a48c5230779f29301d6104351245db30cc989",
+    "tp": 1
+  },
+  "old41": {
+    "extra": [],
+    "k": 1,
+    "prompt": "8587c7b468103fb28000b06de4cc1dd0912428bc1fad010dc2391827d54853aa",
+    "raw": "0760399b22558cb98fc2112d724ca505cd6c6ef0fa1a0bb630cdb3c6a031357a",
+    "runtime": {
+      "closest": "ed2e06c33ff9beccc3687e4a1cb08840ed7646da",
+      "digest": "0512b6436332d8a5bbb5b175fba589cd1ef85f04d4056d1247a845dc63cca021",
+      "files": 17,
+      "unmatched": [
+        "engine_backend.py",
+        "engine_worker.py"
+      ]
+    },
+    "samples": [
+      [
+        1,
+        1.0510771349072456,
+        2.2524807592853904
+      ],
+      [
+        2,
+        1.4692977452650666,
+        3.7818819442763925
+      ],
+      [
+        4,
+        1.9300407152622938,
+        6.239577241241932
+      ],
+      [
+        8,
+        2.7855174485594034,
+        9.904633269645274
+      ],
+      [
+        8,
+        2.7347396463155746,
+        9.85096533689648
+      ]
+    ],
+    "sources": "9df49a6e9afaf7fe5f52693f108c265261cdf571bc4fcc13ad6f41144d1ce213",
+    "tp": 1
+  },
+  "old80": {
+    "extra": [],
+    "k": 0,
+    "prompt": "8587c7b468103fb28000b06de4cc1dd0912428bc1fad010dc2391827d54853aa",
+    "raw": "410c5ebb5a041d77002364b6643b9f5bac5ba64cbe334560aacd9d8f96148bb1",
+    "runtime": {
+      "closest": "ed2e06c33ff9beccc3687e4a1cb08840ed7646da",
+      "digest": "7bdfc56958176eeb00dd326d1ccfbea022dd144bcc605e388d0dfc797f3d052d",
+      "files": 17,
+      "unmatched": []
+    },
+    "samples": [
+      [
+        1,
+        1.429126556031406,
+        2.068709883838892
+      ],
+      [
+        2,
+        1.7080325344577432,
+        2.9412999972701073
+      ],
+      [
+        4,
+        1.9674600595608354,
+        4.277315420098603
+      ],
+      [
+        8,
+        2.4010950746014714,
+        6.210968303494155
+      ],
+      [
+        8,
+        2.3981725685298443,
+        6.209687014110386
+      ]
+    ],
+    "sources": "1a9d4edd66a49e198f4d2cb58f1b4349fca9c22aaa6aa80f67b873d26e0bc235",
+    "tp": 2
+  },
+  "old83": {
+    "extra": [],
+    "k": 3,
+    "prompt": "8587c7b468103fb28000b06de4cc1dd0912428bc1fad010dc2391827d54853aa",
+    "raw": "fbbf9a89124f7d8bfea59a8df6cd67848cb70e0c71f393a4544174fc1628d851",
+    "runtime": {
+      "closest": "ed2e06c33ff9beccc3687e4a1cb08840ed7646da",
+      "digest": "7bdfc56958176eeb00dd326d1ccfbea022dd144bcc605e388d0dfc797f3d052d",
+      "files": 17,
+      "unmatched": []
+    },
+    "samples": [
+      [
+        1,
+        0.894597184844315,
+        1.5364425973966718
+      ],
+      [
+        2,
+        1.3893931806087494,
+        2.6261048493906856
+      ],
+      [
+        4,
+        1.9509955933317542,
+        4.274381967261434
+      ],
+      [
+        8,
+        2.8539880448952317,
+        6.66527140699327
+      ],
+      [
+        8,
+        2.810154402628541,
+        6.6319031389430165
+      ]
+    ],
+    "sources": "2478b5e10a31f06e928594b681874c401cbaa5bad87c76709a70b14f9b2a4fe3",
+    "tp": 2
+  },
+  "packed81": {
+    "extra": [
+      1.5470237899571657,
+      1.53532022703439
+    ],
+    "k": 1,
+    "prompt": "8587c7b468103fb28000b06de4cc1dd0912428bc1fad010dc2391827d54853aa",
+    "raw": "ebfcf8966401f5888a5ce6e9e05ad4580b796dade84fdbd6b9d9ebde27c40f61",
+    "runtime": {
+      "closest": "13dcaa408c6d0facbae4d31b63feead32398d98f",
+      "digest": "32ae90ebc0cd6a931a22fa707f43ad6d80de4a60b1610a4aef8cc9cdd35b8c52",
+      "files": 19,
+      "unmatched": [
+        "decode_merge.py"
+      ]
+    },
+    "samples": [
+      [
+        1,
+        0.7169703738763928,
+        1.3191813342273235
+      ],
+      [
+        2,
+        0.9601209750398993,
+        1.9953044960275292
+      ],
+      [
+        4,
+        1.2419987618923187,
+        3.083795947022736
+      ],
+      [
+        8,
+        1.6619450440630317,
+        4.537234409712255
+      ],
+      [
+        8,
+        1.6436352180317044,
+        4.517940578982234
+      ]
+    ],
+    "sources": "f7a7c81bd8bc7db8b5623754749ff69fd46f8a31826893ec69f85ebec441949d",
+    "tp": 2
+  },
+  "paged4": {
+    "input": 2046,
+    "k": 1,
+    "output": 48,
+    "prompt": "61de80c1dba3c11e852a297fa7eceb5009f145332b73b6392bcb2249c569c2e4",
+    "raw": "6fc1c33077b6744643d6d1e8a298a10febbfce6b4b7998559f111fa301d2dc26",
+    "result": "7c34a8770a564c03d6d5ea74a6c27805e5454698a412261357a89d62420ed1b5",
+    "runtime": {
+      "closest": "e7fc6265bae6acf812a17ca2950c096cedd5874d",
+      "digest": "0b4c2859f232c6b4a913773137a45c7f383a68c46f3d8d45d2a7298a533037c9",
+      "files": 19,
+      "unmatched": [
+        "decode_merge.py"
+      ]
+    },
+    "sources": "8a530783ff0d6941e0985a56894e4c0419d9d2cd2f00e8b23fbad90bb81fe426",
+    "spans": [
+      [
+        1.8074533948674798,
+        1.793717572465539,
+        1.7929752301424742,
+        1.7944083800539374
+      ],
+      [
+        1.665411900728941,
+        1.6672710170969367,
+        1.6671079052612185,
+        1.6675480920821428
+      ]
+    ],
+    "tp": 1
+  },
+  "paged8": {
+    "input": 2046,
+    "k": 3,
+    "output": 48,
+    "prompt": "61de80c1dba3c11e852a297fa7eceb5009f145332b73b6392bcb2249c569c2e4",
+    "raw": "e2bc09d5ff72c4656fcdeaf7332beacfb8aa4a27a195b6fa256e0d2d1b1e2f21",
+    "result": "4a608ec944ac6c569d362ec19d191942289c992ba03eb1d782a6c38360495685",
+    "runtime": {
+      "closest": "e7fc6265bae6acf812a17ca2950c096cedd5874d",
+      "digest": "0b4c2859f232c6b4a913773137a45c7f383a68c46f3d8d45d2a7298a533037c9",
+      "files": 19,
+      "unmatched": [
+        "decode_merge.py"
+      ]
+    },
+    "sources": "675b75d908def146b332b57c68c1eab0dd9866ec08ccbdac83621078f09c1e80",
+    "spans": [
+      [
+        1.6163600170984864,
+        1.6092464039102197,
+        1.6204378195106983,
+        1.613530675880611
+      ],
+      [
+        1.3921366604045033,
+        1.3962571658194065,
+        1.400508458726108,
+        1.3917413353919983
+      ]
+    ],
+    "tp": 2
+  },
+  "qsa-docs96": {
+    "k": 0,
+    "raw": "5ee27c2c3c39ea2f4f4dbe6a48a22b99eb00b9633d19d4887c37c40b241efbd5",
+    "runtime": {
+      "closest": "7d398f231293b06b4b399a00581e9e2884b2d134",
+      "digest": "bf2dc140406c81fa9348a7858aa9401ad1aa94dee177d4f9ad3e04514fff830f",
+      "files": 23,
+      "unmatched": [
+        "decode_graph.py",
+        "decode_native.py",
+        "decode_ops.py",
+        "decode_pages.py",
+        "engine_backend.py",
+        "engine_config.py",
+        "engine_prefill.py",
+        "engine_schedule.py",
+        "engine_worker.py"
+      ]
+    },
+    "sources": "f51d9fb433daafde4a85572a77327a836e790be20ce1e40bec807c6409eb746b",
+    "tp": 1,
+    "windows": [
+      {
+        "input": 98304,
+        "mode": "natural",
+        "output": 260,
+        "prompt": "edbc0ddf07308c8bb113c63a8f0c13ef12ca474afc6d7cae89039d0890d037d3",
+        "seconds": [
+          [
+            111.45074701309204,
+            17.683657315559685,
+            129.13480169232935
+          ]
+        ]
+      }
+    ]
+  },
+  "qsa-ledger80": {
+    "k": 0,
+    "raw": "1f1c558e9bd07c09f52ccaea509c022cee38bf587d307ab2a2250a834159c31a",
+    "runtime": {
+      "closest": "7d398f231293b06b4b399a00581e9e2884b2d134",
+      "digest": "5bd4ca5fa2e7521d7108d6063223f801fd2bbf08dab3818b216426b313e10436",
+      "files": 23,
+      "unmatched": [
+        "decode_graph.py",
+        "decode_native.py",
+        "decode_ops.py",
+        "decode_pages.py",
+        "engine_backend.py",
+        "engine_config.py",
+        "engine_prefill.py",
+        "engine_schedule.py",
+        "engine_worker.py"
+      ]
+    },
+    "sources": "ca13dd5e7618ff1973c1702b5d5606359592d24ebd97567560c5702519eefcba",
+    "tp": 1,
+    "windows": [
+      {
+        "input": 81920,
+        "mode": "natural",
+        "output": 1120,
+        "prompt": "eb107f5cad32ca0a6346d7c5977e387f2c49222b26537f988cf45713fba2fab2",
+        "seconds": [
+          [
+            89.9937744140625,
+            72.57137227710336,
+            162.5651748450473
+          ]
+        ]
+      }
+    ]
+  },
+  "qsa-live80": {
+    "k": 0,
+    "raw": "f7e47b79ca2cc8a85a88283346cdcff15ff168aa0b8fd769f553d492293e6dd2",
+    "runtime": {
+      "closest": "7d398f231293b06b4b399a00581e9e2884b2d134",
+      "digest": "b1bebae8fb47dfc7b8d26b4ccf0493360c72b2ea7a4dd2dc96377b8322818974",
+      "files": 23,
+      "unmatched": [
+        "decode_graph.py",
+        "decode_native.py",
+        "decode_ops.py",
+        "decode_pages.py",
+        "engine_backend.py",
+        "engine_config.py",
+        "engine_prefill.py",
+        "engine_schedule.py",
+        "engine_worker.py"
+      ]
+    },
+    "sources": "0ba35fbb24c006507e5d26ace75900696a274df68731110b04404e06b1f78185",
+    "tp": 1,
+    "windows": [
+      {
+        "input": 81920,
+        "mode": "natural",
+        "output": 260,
+        "prompt": "0ae1daa6e2b7703b07ab4718a4b68022dbb699c530e2971311920f5a3d619a6c",
+        "seconds": [
+          [
+            89.78458833694458,
+            16.74709230195731,
+            106.53118066024035
+          ]
+        ]
+      }
+    ]
+  },
+  "qsa-order96": {
+    "k": 0,
+    "raw": "82832072ea0ada095ffe6c8157c10d6050c36989490846b1b42bf7a718287016",
+    "runtime": {
+      "closest": "7d398f231293b06b4b399a00581e9e2884b2d134",
+      "digest": "badfcebd222d48d2706cba2630b686ad22ba53460eecdf8e3b254cd1417aeb79",
+      "files": 23,
+      "unmatched": [
+        "decode_graph.py",
+        "decode_native.py",
+        "decode_ops.py",
+        "decode_pages.py",
+        "engine_backend.py",
+        "engine_config.py",
+        "engine_prefill.py",
+        "engine_schedule.py",
+        "engine_worker.py"
+      ]
+    },
+    "sources": "6dcbedaa6370b12de5450b6c26d51256f6fd5015e0a914ebb7734c55697587b6",
+    "tp": 1,
+    "windows": [
+      {
+        "input": 98304,
+        "mode": "natural",
+        "output": 260,
+        "prompt": "edbc0ddf07308c8bb113c63a8f0c13ef12ca474afc6d7cae89039d0890d037d3",
+        "seconds": [
+          [
+            111.40478277206421,
+            17.52736202534288,
+            128.93173727486283
+          ]
+        ]
+      }
+    ]
+  },
+  "scale4": {
+    "input": 512,
+    "k": 1,
+    "output": 64,
+    "prompt": "06a3445056d412b3945a64d75c5072ed3b2dd29ac479739718c25bc9b42edc00",
+    "raw": "d1c325192b5355b820785480895e7e9143df79f4b55a254789c98c8453c32b3a",
+    "result": "1760584168d462e87e5c5761454194004b958a8349f839cf5d8fbcec21c11a5a",
+    "runtime": {
+      "closest": "7fa4d592241db3163c1dc345fc0fa95adce8a5b7",
+      "digest": "c948db788e13309bab9d644194e5f0a41508227e84bf5b1f94426438ef69f1c4",
+      "files": 19,
+      "unmatched": [
+        "decode_merge.py"
+      ]
+    },
+    "sources": "e147d2a63d3757a99ce96438a7706082c741097112249debd2c80161eaa1d16e",
+    "spans": [
+      [
+        1.9308180063962936,
+        1.9215802932158113,
+        1.9213815499097109,
+        1.9219485996291041
+      ],
+      [
+        1.9097841531038284,
+        1.9122217306867242,
+        1.9130186382681131,
+        1.9123751055449247
+      ]
+    ],
+    "tp": 1
+  },
+  "scale8": {
+    "input": 512,
+    "k": 3,
+    "output": 64,
+    "prompt": "06a3445056d412b3945a64d75c5072ed3b2dd29ac479739718c25bc9b42edc00",
+    "raw": "7a5c7bcc66bd5f8acd1248687426841895772d692c85930ae928e5e26f222cfb",
+    "result": "28bd073d8e31a59ec5ff0795b337627a81b34584e46b36c42a75a679460b8620",
+    "runtime": {
+      "closest": "7fa4d592241db3163c1dc345fc0fa95adce8a5b7",
+      "digest": "c948db788e13309bab9d644194e5f0a41508227e84bf5b1f94426438ef69f1c4",
+      "files": 19,
+      "unmatched": [
+        "decode_merge.py"
+      ]
+    },
+    "sources": "279259a3f1154a02b002c0b6e832cc87f9902dcb346c49e3947d5cdb251ab624",
+    "spans": [
+      [
+        1.5903726443648338,
+        1.5805532056838274,
+        1.5806890726089478,
+        1.5796587001532316
+      ],
+      [
+        1.531956602819264,
+        1.5258554052561522,
+        1.5244446424767375,
+        1.5237818853929639
+      ]
+    ],
+    "tp": 2
+  },
+  "shared": {
+    "input": 512,
+    "k": 1,
+    "output": 64,
+    "prompt": "06a3445056d412b3945a64d75c5072ed3b2dd29ac479739718c25bc9b42edc00",
+    "raw": "b76aa2312bafa7457b2213aa2b5fbffa5af09947273d83e30075535204a58867",
+    "result": "1760584168d462e87e5c5761454194004b958a8349f839cf5d8fbcec21c11a5a",
+    "runtime": {
+      "closest": "0f05dea05d681a9d57c009f49e48389275f324df",
+      "digest": "2c1390ebbf74c3d986b7f985e9e53bf3318ccf9c76d2d3d5f0adf1bf35ddcf2c",
+      "files": 19,
+      "unmatched": [
+        "decode_merge.py"
+      ]
+    },
+    "sources": "4cfcc24907a19d268456776b7877cd132c2c1157b30068f858f47e17e1c9f8e5",
+    "spans": [
+      [
+        1.939208616502583,
+        1.9287462579086423,
+        1.9295406797900796,
+        1.9313028333708644
+      ],
+      [
+        1.8557863468304276,
+        1.8549159485846758,
+        1.8550172531977296,
+        1.857447961345315
+      ]
+    ],
+    "tp": 1
+  },
+  "sync81": {
+    "extra": [
+      2.1766455685719848,
+      2.16703671682626
+    ],
+    "k": 1,
+    "prompt": "8587c7b468103fb28000b06de4cc1dd0912428bc1fad010dc2391827d54853aa",
+    "raw": "f4b70f7e84b1047f8b61cd740624870cceee969fb92be6d87ef9fe4ffd4cb678",
+    "runtime": {
+      "closest": "34afac3c5a1267d33a254a7790384f6ff3858e7f",
+      "digest": "65b3cafa07e41624e8213772511aba52b9021969df4a302624d00b6b66f2ef21",
+      "files": 17,
+      "unmatched": []
+    },
+    "samples": [
+      [
+        1,
+        1.0032597836107016,
+        1.6393655007705092
+      ],
+      [
+        2,
+        1.3126872777938843,
+        2.5443721106275916
+      ],
+      [
+        4,
+        1.6306705074384809,
+        3.9443038953468204
+      ],
+      [
+        8,
+        2.1938159270212054,
+        6.013680770993233
+      ],
+      [
+        8,
+        2.0899567073211074,
+        5.911717107519507
+      ]
+    ],
+    "sources": "f3aae23b606ca81865db57f1e68cb1820f70103b9188229662ba68ae04d011d4",
+    "tp": 2
+  },
+  "sync83": {
+    "extra": [
+      2.0582712441682816,
+      2.048129081726074
+    ],
+    "k": 3,
+    "prompt": "8587c7b468103fb28000b06de4cc1dd0912428bc1fad010dc2391827d54853aa",
+    "raw": "68c9a334cfb9f5c354d1eae434d70a0831410c1e371c0c2c1bab673f572d58dc",
+    "runtime": {
+      "closest": "34afac3c5a1267d33a254a7790384f6ff3858e7f",
+      "digest": "65b3cafa07e41624e8213772511aba52b9021969df4a302624d00b6b66f2ef21",
+      "files": 17,
+      "unmatched": []
+    },
+    "samples": [
+      [
+        1,
+        0.8836675751954317,
+        1.5186652997508645
+      ],
+      [
+        2,
+        1.377782579511404,
+        2.61171199940145
+      ],
+      [
+        4,
+        1.9524684268981218,
+        4.2609020080417395
+      ],
+      [
+        8,
+        2.858524965122342,
+        6.66207710839808
+      ],
+      [
+        8,
+        2.788447914645076,
+        6.595587818883359
+      ]
+    ],
+    "sources": "2add8fd4750a351d024e8ae4dbf1b54fc1ab67aa47d76896f40f8432ebf8af3f",
+    "tp": 2
+  },
+  "w8-clean16": {
+    "k": 0,
+    "raw": "e5bf43bd29dd992a59ca61082f40082d672119ec818cf9d514134437aa739f3b",
+    "runtime": {
+      "closest": "7d398f231293b06b4b399a00581e9e2884b2d134",
+      "digest": "4616c1648318f6cb2f679d49bf37a03c18552fb128d7a0bc123108b7362cc173",
+      "files": 23,
+      "unmatched": [
+        "decode_graph.py",
+        "decode_native.py",
+        "decode_ops.py",
+        "decode_pages.py",
+        "engine_backend.py",
+        "engine_config.py",
+        "engine_prefill.py",
+        "engine_schedule.py",
+        "engine_worker.py"
+      ]
+    },
+    "sources": "66327d0894bcd4fceffc776141b947c7b9f956a1d89a44523005dfb193717c35",
+    "tp": 2,
+    "windows": [
+      {
+        "input": 4096,
+        "mode": "standalone",
+        "output": 32,
+        "prompt": "30229992e712236f53494d95a62899c1cf6237939097540e5145519f6f855ed1",
+        "seconds": [
+          [
+            2.0926520824432373,
+            1.642161749303341,
+            3.7347388630732894
+          ],
+          [
+            2.070716381072998,
+            1.6355592785403132,
+            3.706293142400682
+          ]
+        ]
+      },
+      {
+        "input": 7936,
+        "mode": "standalone",
+        "output": 32,
+        "prompt": "b3e173b321e5745969616dc9bfec46863da696a350ed12860e0a4f5caf9a34bc",
+        "seconds": [
+          [
+            4.3374316692352295,
+            1.6336153224110603,
+            5.971063395962119
+          ],
+          [
+            4.323233127593994,
+            1.7176984809339046,
+            6.04094055108726
+          ]
+        ]
+      },
+      {
+        "input": 16320,
+        "mode": "standalone",
+        "output": 32,
+        "prompt": "48abeec97f24ca5ba1b6fc03f86eac241037ab2a9074ea8511311f3815130eb4",
+        "seconds": [
+          [
+            9.507870435714722,
+            1.6358767775818706,
+            11.143649608828127
+          ],
+          [
+            9.461580991744995,
+            1.6436743484809995,
+            11.105237164534628
+          ]
+        ]
+      }
+    ]
+  }
+}
