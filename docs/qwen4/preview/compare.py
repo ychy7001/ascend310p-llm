@@ -40,9 +40,10 @@ def trial(sample, reference):
                 proposed=sample["proposed"], accepted=sample["accepted"])
 
 
-def rates(ref, trials):
+def rates(ref, trials, *, warmup=True):
     batch, output = ref["batch"], ref["output"]
-    check([r["trial"] for r in trials] == list(range(5)), "expected one warmup and four trials")
+    start = 0 if warmup else 1
+    check([r["trial"] for r in trials] == list(range(start, 5)), "trial order or count")
     for r in trials:
         check(0 < r["span_s"] < r["wall_s"] and isfinite(r["wall_s"]), "time")
         check(len(r["ttft_s"]) == batch and all(0 < t <= r["wall_s"] for t in r["ttft_s"]), "TTFT")
@@ -51,7 +52,7 @@ def rates(ref, trials):
         anchors = sum(int(k)*v for k, v in r["waves"].items())
         check(0 <= r["accepted"] <= r["proposed"] <= ref["mtp"]*anchors
               and anchors+r["accepted"] == (output-1)*batch, "token accounting")
-    measured = trials[1:]
+    measured = trials[1:] if warmup else trials
     ttft = mean(t for r in measured for t in r["ttft_s"])
     return (ttft, sum(512-48*i for i in range(batch))/ttft,
             batch*(output-1)/mean(r["span_s"] for r in measured),

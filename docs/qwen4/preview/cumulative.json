@@ -1,0 +1,671 @@
+{
+  "image": "e190e7f7efd4aaea409b7f945f5c27e509707a9e5751dc717de21e6a5ef182aa",
+  "scripts": "3ed10f696e8e86417d3350d49a3a8fdd48da7e705f1a0ddf94c50f91366affef",
+  "w4": {
+    "base": {
+      "depth": 0,
+      "ttft_s": 1.1888871788978577,
+      "decode_tps": 19.149624992830574,
+      "generate_tps": 14.289219461354147,
+      "measured": [
+        {
+          "trial": 1,
+          "wall_s": 4.478245406411588,
+          "ttft_s": [
+            1.1886389255523682
+          ],
+          "span_s": 3.289440513588488,
+          "accepted": 0,
+          "proposed": 0,
+          "waves": {
+            "1": 63
+          }
+        },
+        {
+          "trial": 2,
+          "wall_s": 4.478129460476339,
+          "ttft_s": [
+            1.189192533493042
+          ],
+          "span_s": 3.288817375898361,
+          "accepted": 0,
+          "proposed": 0,
+          "waves": {
+            "1": 63
+          }
+        },
+        {
+          "trial": 3,
+          "wall_s": 4.477711355313659,
+          "ttft_s": [
+            1.1883375644683838
+          ],
+          "span_s": 3.2892566258087754,
+          "accepted": 0,
+          "proposed": 0,
+          "waves": {
+            "1": 63
+          }
+        },
+        {
+          "trial": 4,
+          "wall_s": 4.481517964042723,
+          "ttft_s": [
+            1.1893796920776367
+          ],
+          "span_s": 3.2920121122151613,
+          "accepted": 0,
+          "proposed": 0,
+          "waves": {
+            "1": 63
+          }
+        }
+      ],
+      "packs": {},
+      "results": [
+        "5bbdfef397bf7fd05c04b4239fbb887b9103750ad3ad1fe34a64f00335b293d5"
+      ],
+      "natural": [
+        {
+          "output": 64,
+          "reason": "length",
+          "result": "5bbdfef397bf7fd05c04b4239fbb887b9103750ad3ad1fe34a64f00335b293d5",
+          "forced_prefix_diff": null
+        }
+      ],
+      "calls": {},
+      "log": "37f1f59ea2b99114b4661f74e95c3581ac71e2831d271947e90fde7dc2892c79"
+    },
+    "vector": {
+      "depth": 0,
+      "ttft_s": 1.1875412464141846,
+      "decode_tps": 20.798511114579412,
+      "generate_tps": 15.177628497549387,
+      "measured": [
+        {
+          "trial": 1,
+          "wall_s": 4.212885099463165,
+          "ttft_s": [
+            1.1857211589813232
+          ],
+          "span_s": 3.0270271906629205,
+          "accepted": 0,
+          "proposed": 0,
+          "waves": {
+            "1": 63
+          }
+        },
+        {
+          "trial": 2,
+          "wall_s": 4.2151576690375805,
+          "ttft_s": [
+            1.1868605613708496
+          ],
+          "span_s": 3.0281767370179296,
+          "accepted": 0,
+          "proposed": 0,
+          "waves": {
+            "1": 63
+          }
+        },
+        {
+          "trial": 3,
+          "wall_s": 4.219582946039736,
+          "ttft_s": [
+            1.1888868808746338
+          ],
+          "span_s": 3.0305797709152102,
+          "accepted": 0,
+          "proposed": 0,
+          "waves": {
+            "1": 63
+          }
+        },
+        {
+          "trial": 4,
+          "wall_s": 4.219304454512894,
+          "ttft_s": [
+            1.1886963844299316
+          ],
+          "span_s": 3.030468210577965,
+          "accepted": 0,
+          "proposed": 0,
+          "waves": {
+            "1": 63
+          }
+        }
+      ],
+      "packs": {},
+      "results": [
+        "5bbdfef397bf7fd05c04b4239fbb887b9103750ad3ad1fe34a64f00335b293d5"
+      ],
+      "natural": [
+        {
+          "output": 64,
+          "reason": "length",
+          "result": "5bbdfef397bf7fd05c04b4239fbb887b9103750ad3ad1fe34a64f00335b293d5",
+          "forced_prefix_diff": null
+        }
+      ],
+      "calls": {
+        "hc": 243,
+        "gdn": 90,
+        "vector": 543
+      },
+      "log": "7ae16f8647fcb05b4d7e7422bd560d371f88d6684fe10638af84ece7771192d0",
+      "first_change": null,
+      "decode_tps_increment": 0.08610540009875733,
+      "decode_tps_cumulative": 0.08610540009875733,
+      "generate_tps_increment": 0.062173377531080876,
+      "generate_tps_cumulative": 0.062173377531080876
+    },
+    "kit": {
+      "depth": 0,
+      "ttft_s": 1.1865528225898743,
+      "decode_tps": 22.813594198566868,
+      "generate_tps": 16.209952468065687,
+      "measured": [
+        {
+          "trial": 1,
+          "wall_s": 3.9469218170270324,
+          "ttft_s": [
+            1.185612440109253
+          ],
+          "span_s": 2.761159747838974,
+          "accepted": 0,
+          "proposed": 0,
+          "waves": {
+            "1": 63
+          }
+        },
+        {
+          "trial": 2,
+          "wall_s": 3.9479794912040234,
+          "ttft_s": [
+            1.1867623329162598
+          ],
+          "span_s": 2.7611037585884333,
+          "accepted": 0,
+          "proposed": 0,
+          "waves": {
+            "1": 63
+          }
+        },
+        {
+          "trial": 3,
+          "wall_s": 3.948313035070896,
+          "ttft_s": [
+            1.1863017082214355
+          ],
+          "span_s": 2.7619028724730015,
+          "accepted": 0,
+          "proposed": 0,
+          "waves": {
+            "1": 63
+          }
+        },
+        {
+          "trial": 4,
+          "wall_s": 3.949552508071065,
+          "ttft_s": [
+            1.1875348091125488
+          ],
+          "span_s": 2.7618791414424777,
+          "accepted": 0,
+          "proposed": 0,
+          "waves": {
+            "1": 63
+          }
+        }
+      ],
+      "packs": {},
+      "results": [
+        "5bbdfef397bf7fd05c04b4239fbb887b9103750ad3ad1fe34a64f00335b293d5"
+      ],
+      "natural": [
+        {
+          "output": 64,
+          "reason": "length",
+          "result": "5bbdfef397bf7fd05c04b4239fbb887b9103750ad3ad1fe34a64f00335b293d5",
+          "forced_prefix_diff": null
+        }
+      ],
+      "calls": {
+        "merge": 120,
+        "hc": 243,
+        "gdn": 90,
+        "vector": 543,
+        "router": 120,
+        "scale": 90
+      },
+      "log": "4ba0652926c3cae605e430dcb20b917bc00cbf54c15f29ac893b89af09c07d30",
+      "first_change": null,
+      "decode_tps_increment": 0.09688592961709253,
+      "decode_tps_cumulative": 0.1913337314494694,
+      "generate_tps_increment": 0.06801615750991541,
+      "generate_tps_cumulative": 0.1344183292800738
+    },
+    "mtp": {
+      "depth": 1,
+      "ttft_s": 1.2079874873161316,
+      "decode_tps": 30.11792941485698,
+      "generate_tps": 19.471592613865994,
+      "measured": [
+        {
+          "trial": 1,
+          "wall_s": 3.3218442359939218,
+          "ttft_s": [
+            1.2449300289154053
+          ],
+          "span_s": 2.0898166773840785,
+          "accepted": 25,
+          "proposed": 38,
+          "waves": {
+            "1": 38
+          }
+        },
+        {
+          "trial": 2,
+          "wall_s": 3.2732598232105374,
+          "ttft_s": [
+            1.195225477218628
+          ],
+          "span_s": 2.0910072857514024,
+          "accepted": 25,
+          "proposed": 38,
+          "waves": {
+            "1": 38
+          }
+        },
+        {
+          "trial": 3,
+          "wall_s": 3.2778947362676263,
+          "ttft_s": [
+            1.1957426071166992
+          ],
+          "span_s": 2.0950626879930496,
+          "accepted": 25,
+          "proposed": 38,
+          "waves": {
+            "1": 38
+          }
+        },
+        {
+          "trial": 4,
+          "wall_s": 3.2743592597544193,
+          "ttft_s": [
+            1.196051836013794
+          ],
+          "span_s": 2.0912224063649774,
+          "accepted": 25,
+          "proposed": 38,
+          "waves": {
+            "1": 38
+          }
+        }
+      ],
+      "packs": {},
+      "results": [
+        "1eea01486ef085ad5b2bc1d59f971b85a12b43d573b43ba346c2b0ddcc267f6e"
+      ],
+      "natural": [
+        {
+          "output": 64,
+          "reason": "length",
+          "result": "1eea01486ef085ad5b2bc1d59f971b85a12b43d573b43ba346c2b0ddcc267f6e",
+          "forced_prefix_diff": null
+        }
+      ],
+      "calls": {
+        "merge": 123,
+        "hc": 252,
+        "gdn": 180,
+        "vector": 687,
+        "router": 120,
+        "scale": 96
+      },
+      "log": "4e15156ac4c79d1af320a0c52b6d4928de1de10856f8943d1425f601e6cee385",
+      "first_change": 32,
+      "decode_tps_increment": 0.32017467974200065,
+      "decode_tps_cumulative": 0.572768627382146,
+      "generate_tps_increment": 0.20121219678008795,
+      "generate_tps_cumulative": 0.3626771333821146
+    }
+  },
+  "w8": {
+    "base": {
+      "depth": 0,
+      "ttft_s": 0.5920466184616089,
+      "decode_tps": 21.479676198813777,
+      "generate_tps": 18.155214627408398,
+      "measured": [
+        {
+          "trial": 1,
+          "wall_s": 3.5300818169489503,
+          "ttft_s": [
+            0.5905904769897461
+          ],
+          "span_s": 2.939368637278676,
+          "accepted": 0,
+          "proposed": 0,
+          "waves": {
+            "1": 63
+          }
+        },
+        {
+          "trial": 2,
+          "wall_s": 3.522755932994187,
+          "ttft_s": [
+            0.5927379131317139
+          ],
+          "span_s": 2.92991285584867,
+          "accepted": 0,
+          "proposed": 0,
+          "waves": {
+            "1": 63
+          }
+        },
+        {
+          "trial": 3,
+          "wall_s": 3.519867696799338,
+          "ttft_s": [
+            0.5931339263916016
+          ],
+          "span_s": 2.926637064665556,
+          "accepted": 0,
+          "proposed": 0,
+          "waves": {
+            "1": 63
+          }
+        },
+        {
+          "trial": 4,
+          "wall_s": 3.5279265344142914,
+          "ttft_s": [
+            0.591724157333374
+          ],
+          "span_s": 2.936101872473955,
+          "accepted": 0,
+          "proposed": 0,
+          "waves": {
+            "1": 63
+          }
+        }
+      ],
+      "packs": {},
+      "results": [
+        "9653f68ab7192afcb912805f77fbb2e051ac701a648afeff62210e048c10356b"
+      ],
+      "natural": [
+        {
+          "output": 64,
+          "reason": "length",
+          "result": "9653f68ab7192afcb912805f77fbb2e051ac701a648afeff62210e048c10356b",
+          "forced_prefix_diff": null
+        }
+      ],
+      "calls": {},
+      "log": "bd865058a713f5ec916c353c9065ab0a0e3db3df6ad687955b27fdc7ff09018b"
+    },
+    "vector": {
+      "depth": 0,
+      "ttft_s": 0.5908288955688477,
+      "decode_tps": 24.50001080404512,
+      "generate_tps": 20.2380514334879,
+      "measured": [
+        {
+          "trial": 1,
+          "wall_s": 3.1633887458592653,
+          "ttft_s": [
+            0.5905554294586182
+          ],
+          "span_s": 2.572709722444415,
+          "accepted": 0,
+          "proposed": 0,
+          "waves": {
+            "1": 63
+          }
+        },
+        {
+          "trial": 2,
+          "wall_s": 3.1656651720404625,
+          "ttft_s": [
+            0.5922622680664062
+          ],
+          "span_s": 2.5733041055500507,
+          "accepted": 0,
+          "proposed": 0,
+          "waves": {
+            "1": 63
+          }
+        },
+        {
+          "trial": 3,
+          "wall_s": 3.161272251047194,
+          "ttft_s": [
+            0.5904722213745117
+          ],
+          "span_s": 2.570702714845538,
+          "accepted": 0,
+          "proposed": 0,
+          "waves": {
+            "1": 63
+          }
+        },
+        {
+          "trial": 4,
+          "wall_s": 3.159112975001335,
+          "ttft_s": [
+            0.5900256633758545
+          ],
+          "span_s": 2.568993207067251,
+          "accepted": 0,
+          "proposed": 0,
+          "waves": {
+            "1": 63
+          }
+        }
+      ],
+      "packs": {},
+      "results": [
+        "9653f68ab7192afcb912805f77fbb2e051ac701a648afeff62210e048c10356b"
+      ],
+      "natural": [
+        {
+          "output": 64,
+          "reason": "length",
+          "result": "9653f68ab7192afcb912805f77fbb2e051ac701a648afeff62210e048c10356b",
+          "forced_prefix_diff": null
+        }
+      ],
+      "calls": {
+        "hc": 243,
+        "gdn": 180,
+        "vector": 633,
+        "gate": 90
+      },
+      "log": "4bde43be0371b00a7c8b07e56b8c5d0d1975a16868829bab3708f3595fa620a2",
+      "first_change": null,
+      "decode_tps_increment": 0.14061360037625437,
+      "decode_tps_cumulative": 0.14061360037625437,
+      "generate_tps_increment": 0.11472388780990261,
+      "generate_tps_cumulative": 0.11472388780990261
+    },
+    "kit": {
+      "depth": 0,
+      "ttft_s": 0.616382360458374,
+      "decode_tps": 29.77873045421892,
+      "generate_tps": 23.425267127725334,
+      "measured": [
+        {
+          "trial": 1,
+          "wall_s": 2.84966894146055,
+          "ttft_s": [
+            0.6819870471954346
+          ],
+          "span_s": 2.1675595277920365,
+          "accepted": 0,
+          "proposed": 0,
+          "waves": {
+            "1": 63
+          }
+        },
+        {
+          "trial": 2,
+          "wall_s": 2.6928276484832168,
+          "ttft_s": [
+            0.5944344997406006
+          ],
+          "span_s": 2.0982937226071954,
+          "accepted": 0,
+          "proposed": 0,
+          "waves": {
+            "1": 63
+          }
+        },
+        {
+          "trial": 3,
+          "wall_s": 2.684268611483276,
+          "ttft_s": [
+            0.5939571857452393
+          ],
+          "span_s": 2.0902101043611765,
+          "accepted": 0,
+          "proposed": 0,
+          "waves": {
+            "1": 63
+          }
+        },
+        {
+          "trial": 4,
+          "wall_s": 2.701605373993516,
+          "ttft_s": [
+            0.5951507091522217
+          ],
+          "span_s": 2.1063524754717946,
+          "accepted": 0,
+          "proposed": 0,
+          "waves": {
+            "1": 63
+          }
+        }
+      ],
+      "packs": {},
+      "results": [
+        "9653f68ab7192afcb912805f77fbb2e051ac701a648afeff62210e048c10356b"
+      ],
+      "natural": [
+        {
+          "output": 64,
+          "reason": "length",
+          "result": "9653f68ab7192afcb912805f77fbb2e051ac701a648afeff62210e048c10356b",
+          "forced_prefix_diff": null
+        }
+      ],
+      "calls": {
+        "merge": 120,
+        "hc": 243,
+        "gdn": 180,
+        "vector": 633,
+        "gate": 90,
+        "route": 120,
+        "router": 120,
+        "scale": 720
+      },
+      "log": "fc2888c49472f59fd3588b03b9094bf74feb8ed9b8277e91e8f3e34ccb679a28",
+      "first_change": null,
+      "decode_tps_increment": 0.21545784989214156,
+      "decode_tps_cumulative": 0.3863677542710564,
+      "generate_tps_increment": 0.15748629282380167,
+      "generate_tps_cumulative": 0.29027762042321936
+    },
+    "mtp": {
+      "depth": 3,
+      "ttft_s": 0.6164792776107788,
+      "decode_tps": 36.59249426860902,
+      "generate_tps": 27.611804655704645,
+      "measured": [
+        {
+          "trial": 1,
+          "wall_s": 2.312374508008361,
+          "ttft_s": [
+            0.613837718963623
+          ],
+          "span_s": 1.7187529113143682,
+          "accepted": 32,
+          "proposed": 89,
+          "waves": {
+            "1": 31
+          }
+        },
+        {
+          "trial": 2,
+          "wall_s": 2.3161943275481462,
+          "ttft_s": [
+            0.6173748970031738
+          ],
+          "span_s": 1.7190278274938464,
+          "accepted": 32,
+          "proposed": 89,
+          "waves": {
+            "1": 31
+          }
+        },
+        {
+          "trial": 3,
+          "wall_s": 2.3178146788850427,
+          "ttft_s": [
+            0.6180899143218994
+          ],
+          "span_s": 1.7200430957600474,
+          "accepted": 32,
+          "proposed": 89,
+          "waves": {
+            "1": 31
+          }
+        },
+        {
+          "trial": 4,
+          "wall_s": 2.325013382360339,
+          "ttft_s": [
+            0.616614580154419
+          ],
+          "span_s": 1.7288343459367752,
+          "accepted": 32,
+          "proposed": 89,
+          "waves": {
+            "1": 31
+          }
+        }
+      ],
+      "packs": {},
+      "results": [
+        "0e29fb1bbcdf43481632eb46fb04942c28c3b781aacd55b0bb56aa857de9f0d5"
+      ],
+      "natural": [
+        {
+          "output": 64,
+          "reason": "length",
+          "result": "0e29fb1bbcdf43481632eb46fb04942c28c3b781aacd55b0bb56aa857de9f0d5",
+          "forced_prefix_diff": null
+        }
+      ],
+      "calls": {
+        "merge": 129,
+        "hc": 270,
+        "gdn": 180,
+        "vector": 855,
+        "gate": 90,
+        "route": 129,
+        "router": 120,
+        "scale": 738
+      },
+      "log": "010c63018d9a0237ebd5652223908b86c28a7840dee5927093d2a580c2755afa",
+      "first_change": 5,
+      "decode_tps_increment": 0.22881310621570705,
+      "decode_tps_cumulative": 0.7035868664831111,
+      "generate_tps_increment": 0.1787188809908713,
+      "generate_tps_cumulative": 0.5208745929128213
+    }
+  }
+}

@@ -118,6 +118,30 @@ python3 docs/qwen4/preview/compare.py "$LOGS/"*.log
 核查模型 revision、镜像、驱动、芯片映射和环境；不要选择性丢弃某一轮。
 不同设备/软件上的输出差异不一定是故障，指纹一致也不保证任务正确。
 
+## 可选：单流累计开关复测
+
+仅针对上面固定摘要的镜像。保持 `profile`、`mounts` 和 `run_preview` 不变。
+在仓库根目录挂载[驱动](stages.py)和[环境脚本](stages.sh)，每档独立容器。
+与记录版使用相同开关和计时循环，但不输出 token ID；无法据此推回首个差异位置。
+以下为源码核对的复测入口，公开精简版尚未在外部干净环境重跑。检查芯片空闲后串行执行。
+
+```bash
+(
+  set -euo pipefail
+  case "$profile" in w4) tp=1 ;; w8) tp=2 ;; *) exit 2 ;; esac
+  out=$(mktemp -d)
+  printf 'logs: %s\n' "$out"
+  mounts+=(-v "$PWD/docs/qwen4/preview:/stages:ro" --entrypoint /bin/bash)
+  for stage in base vector kit mtp; do
+    run_preview /stages/stages.sh "$tp" "$stage" > "$out/$stage.log" 2>&1
+  done
+  python3 -B docs/qwen4/preview/cumulative.py "$profile" "$out"
+)
+```
+
+本地对照先复算固定报告，再检查四份日志的输入、输出、阶段、解码计数与构图绑定。
+若输出摘要与记录不同，单列为不同结果，不作为同一组复测。请勿发布原始日志。
+
 ## 从 BF16 导出 W8（可选）
 
 只需运行 W8 时可直接下载上述成品。自行导出需另取上述原模型，使用 CPU 及全新目录；

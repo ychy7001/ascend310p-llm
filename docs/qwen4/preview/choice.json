@@ -1,0 +1,214 @@
+{
+  "four_label": {
+    "bf16": {
+      "correct": 87,
+      "invalid": 0,
+      "ties": 0,
+      "total": 100,
+      "wilson95": [
+        0.7901964855992357,
+        0.9224283257275948
+      ]
+    },
+    "w4": {
+      "correct": 86,
+      "invalid": 0,
+      "ties": 0,
+      "total": 100,
+      "vs_bf16": {
+        "both": 85,
+        "equal": 95,
+        "gained": 1,
+        "lost": 2,
+        "mcnemar_exact": 1,
+        "neither": 12
+      },
+      "wilson95": [
+        0.7786281178903616,
+        0.9147365634006087
+      ]
+    },
+    "w8": {
+      "correct": 86,
+      "invalid": 0,
+      "ties": 0,
+      "total": 100,
+      "vs_bf16": {
+        "both": 85,
+        "equal": 97,
+        "gained": 1,
+        "lost": 2,
+        "mcnemar_exact": 1,
+        "neither": 12
+      },
+      "wilson95": [
+        0.7786281178903616,
+        0.9147365634006087
+      ]
+    }
+  },
+  "generated": {
+    "w4": {
+      "relaxed": {
+        "correct": 86,
+        "invalid": 1,
+        "total": 100,
+        "vs_first": {
+          "both": 81,
+          "equal": 93,
+          "gained": 5,
+          "lost": 0,
+          "mcnemar_exact": 0.0625,
+          "neither": 14
+        },
+        "wilson95": [
+          0.7786281178903616,
+          0.9147365634006087
+        ]
+      },
+      "strict": {
+        "correct": 81,
+        "invalid": 7,
+        "total": 100,
+        "vs_first": {
+          "both": 81,
+          "equal": 93,
+          "gained": 0,
+          "lost": 0,
+          "mcnemar_exact": 1,
+          "neither": 19
+        },
+        "wilson95": [
+          0.7222115462093562,
+          0.8748524849023127
+        ]
+      },
+      "truncated": 1
+    },
+    "w8": {
+      "relaxed": {
+        "correct": 86,
+        "invalid": 3,
+        "total": 100,
+        "vs_first": {
+          "both": 77,
+          "equal": 87,
+          "gained": 9,
+          "lost": 1,
+          "mcnemar_exact": 0.021484375,
+          "neither": 13
+        },
+        "wilson95": [
+          0.7786281178903616,
+          0.9147365634006087
+        ]
+      },
+      "strict": {
+        "correct": 77,
+        "invalid": 13,
+        "total": 100,
+        "vs_first": {
+          "both": 77,
+          "equal": 87,
+          "gained": 0,
+          "lost": 1,
+          "mcnemar_exact": 1,
+          "neither": 22
+        },
+        "wilson95": [
+          0.6784561697712623,
+          0.8415673411969654
+        ]
+      },
+      "truncated": 2
+    }
+  },
+  "logs": {
+    "results/w4.log": "981076473823b9d319ef34df429a372a1195460fa1f151416cbd63bc677bdaa2",
+    "results/w8.log": "272940134838d9313800778bb471a4607bf4f14143e1ed29fa595c81bcf92834"
+  },
+  "primary": "80e74cfadd205c61d790b0af29df25d4d16a90864a3de87ba0364c2da2a3e86c",
+  "scripts": "d672b8dee6bde0b061578cff8b956862b035b0450a93776c60159ddf3796af30",
+  "first_token": {
+    "auditor": "38c1431cdfb9b1eca84086c2b711f28481f7f0b4e6463f0fc395b61027ab9f9b",
+    "bf16_ties": 1,
+    "config": {
+      "capacity": 1024,
+      "dataset": "cb4354776463e0414597a4685588d72eb5cb6a1d79caf3efa0c9e0c2764786f1",
+      "labels": {
+        "A": 32,
+        "B": 33,
+        "C": 34,
+        "D": 35
+      },
+      "longest": 462,
+      "max_tokens": 1,
+      "mtp": 0,
+      "prompts": "9a6bf695c8784879eb4d3a42aaeec0a80243296f57b319d3c7fe60571bf85602",
+      "shortest": 73,
+      "stop_ids": [
+        248044,
+        248046
+      ],
+      "subject": "high_school_computer_science",
+      "temperature": 0,
+      "thinking": "off",
+      "total": 14187
+    },
+    "image": "e190e7f7efd4aaea409b7f945f5c27e509707a9e5751dc717de21e6a5ef182aa",
+    "inputs": "96b2a274cb196f9d4311bc97a8c5cfcf90344b331b827536531600a6ef1d7671",
+    "logs": {
+      "results/bf16.log": "d4479ecc4644130b2203770be9f47d1f9dc2c98895c375ab65b313f5dad68290",
+      "results/w4.log": "06cc0691b4679e95a00d5c62e76052ce3af1af67859df0e018af5d32784de2d1",
+      "results/w8.log": "1ff5079360861553a3c75bd985f49123f4c269fd8ff028ea630ebbb0a372351e"
+    },
+    "scores": {
+      "bf16": {
+        "correct": 78,
+        "invalid": 14,
+        "total": 100,
+        "wilson95": [
+          0.6892964648501421,
+          0.849987176153946
+        ]
+      },
+      "w4": {
+        "correct": 81,
+        "invalid": 7,
+        "total": 100,
+        "wilson95": [
+          0.7222115462093562,
+          0.8748524849023127
+        ]
+      },
+      "w8": {
+        "correct": 78,
+        "invalid": 12,
+        "total": 100,
+        "wilson95": [
+          0.6892964648501421,
+          0.849987176153946
+        ]
+      }
+    },
+    "vs_bf16": {
+      "w4": {
+        "both": 74,
+        "equal": 83,
+        "gained": 7,
+        "lost": 4,
+        "mcnemar_exact": 0.548828125,
+        "neither": 15
+      },
+      "w8": {
+        "both": 76,
+        "equal": 92,
+        "gained": 2,
+        "lost": 2,
+        "mcnemar_exact": 1,
+        "neither": 20
+      }
+    }
+  },
+  "source_sha256": "cb87044093386623bfea8be14e89aba89c1816a12b017994d00d14bee44b1959"
+}

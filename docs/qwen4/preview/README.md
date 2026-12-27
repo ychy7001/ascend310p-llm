@@ -31,16 +31,78 @@ K0 is the default for normal prompts. On a separate 64-question GSM8K subset
 61/59 and W8 K0/K3 scored 60/61 out of 64. MTP can change outputs and truncation.
 This is not a full benchmark or evidence of quality parity with BF16.
 
+## Matched cumulative ablation | same image, separate run
+
+310P3, CANN 9.2.1, same weights within each profile and same 512+64 B1 synthetic
+input as above. Each row uses a fresh process in the order shown per profile:
+one warmup, four timed greedy trials ignoring EOS, one untimed normal-stop
+control. 1024 capacity, eight slots, no prefix caching or chunked prefill.
+Base is **our own** quantized K0 runner including native WY, graph replay
+and TP communication. Not stock vLLM-Ascend. Each row adds to the previous one:
+
+- Vector: HC, GDN and decode vector kernels, plus W8 GDN gate.
+- Kit: MoE merge, router and scale bindings; W4 shared-expert packing or W8
+  routing and joined projections. Build counts in the report are not replay counts.
+- MTP: K1 for W4, K3 for W8. K0 for all earlier rows.
+
+| Profile | Stage | TTFT s | Decode tok/s | Step | From base | Generate tok/s | From base |
+|---|---|---:|---:|---:|---:|---:|---:|
+| W4 TP1 | Base | 1.189 | 19.15 | | | 14.29 | |
+| | Vector | 1.188 | 20.80 | +8.61% | +8.61% | 15.18 | +6.22% |
+| | Kit | 1.187 | 22.81 | +9.69% | +19.13% | 16.21 | +13.44% |
+| | MTP | 1.208 | 30.12 | +32.02% | +57.28% | 19.47 | +36.27% |
+| W8 TP2 | Base | 0.592 | 21.48 | | | 18.16 | |
+| | Vector | 0.591 | 24.50 | +14.06% | +14.06% | 20.24 | +11.47% |
+| | Kit | 0.616 | 29.78 | +21.55% | +38.64% | 23.43 | +29.03% |
+| | MTP | 0.616 | 36.59 | +22.88% | +70.36% | 27.61 | +52.09% |
+
+Decode = 63 / mean first-to-last span; generate = 64 / mean wall time.
+TTFT did not improve overall. No device memory peak was sampled in this series.
+Within each profile, K0 outputs matched across all three stages. MTP first
+differed from Kit at token 32 (W4) and 5 (W8), counting from 1. MTP output
+hashes matched the earlier packaged run. Small sample, fixed order, no isolated
+per-kernel attribution. Do not combine rows with other runs.
+
+[Reduced timings and fingerprints](cumulative.json) · [Replay instructions](RUN.md).
+Run `python3 -B docs/qwen4/preview/cumulative.py` to recompute rates and changes.
+Hashes establish agreement, not the first mismatch index or answer quality.
+
+## Chinese multiple choice | MMMLU ZH-CN
+
+[Fixed CSV revision](https://huggingface.co/datasets/openai/MMMLU/blob/325a01dc3e173cac1578df94120499aaca2e2504/test/mmlu_ZH-CN.csv),
+all 100 high_school_computer_science items (zero-based rows 3182 to 3281).
+One user message: question, then each option as `A. text` through `D. text`,
+then “请只回答正确选项的字母（A、B、C 或 D），不要解释。” on separate lines.
+Chat template with generation prompt, reasoning off, greedy, no MTP.
+CPU BF16 layer-wise reference; W4/W8 on 310P3 in the preview image.
+
+| Correct / 100 | CPU BF16 | W4 TP1 | W8 TP2 |
+|---|---:|---:|---:|
+| Full-vocabulary first token must be A/B/C/D | 78 | 81 | 78 |
+| Highest first-step score among A/B/C/D only | 87 | 86 | 86 |
+| Stopped within 16 tokens, stripped single letter | Not tested | 81 | 77 |
+| Also accept a single Markdown-bold letter | Not tested | 86 | 86 |
+
+The four-label diagnostic is not generated accuracy. No four-label ties;
+95/97 decisions matched BF16, each lost two correct answers and gained one.
+Strict generated answers included 7/13 invalid responses (1/2 truncations).
+[Aggregate scores, protocol and hashes](choice.json) omit prompts and responses;
+gained/lost are counts. One subject only, not a non-inferiority result.
+
 ## Contributor plan
 
 This is our proposed scope, not a vLLM-Ascend roadmap or a request to reserve work.
 
 1. Available here: [model runtime](../../../runtime/vllm_ascend/_310p/models/qwen4/),
    [W8 export](../../../tools/export_qwen4_w8.py), [Eco repacking](../../../tools/cache_qwen4_eco.py),
-   [kernel sources and gates](https://github.com/Luoshu-Intelligent-Computing/ascend310p-kernels/blob/b6d5540b2c453f571301b5904c5849128178b902/QWEN4.md).
+   [kernel sources and gates](https://github.com/Luoshu-Intelligent-Computing/ascend310p-kernels/blob/0549d1ce3e6b236c185040573ba1c3fb63a1b8a7/QWEN4.md).
 2. First proposed upstream unit: signed N16 W4 expert expansion for eligible MoE prefill,
    including a caller, metadata checks, fallback and tests. [Standalone device evidence](https://github.com/Luoshu-Intelligent-Computing/ascend310p-kernels/blob/b6d5540b2c453f571301b5904c5849128178b902/gates/w4-expand/310p3-20261227.json)
-   uses CANN 9.3.0.P036, **not** this image. No integrated speedup claimed.
+   uses CANN 9.3.0.P036, **not** this image.
+   [Separate custom consumer](https://github.com/Luoshu-Intelligent-Computing/ascend310p-kernels/blob/0549d1ce3e6b236c185040573ba1c3fb63a1b8a7/QWEN4.md#fixed-consumer-whole-model-comparison):
+   direct INT4 to expanded input/TTFT 565.32 to 932.64 at 4096, 528.53 to
+   936.14 at 7936. Pipelining alone: +3.97% / +1.89%. Off/on logits differ;
+   not the cached run below, not an upstream result.
 3. Coordinate with [#25070](https://github.com/vllm-project/vllm-ascend/issues/25070),
    [#25587](https://github.com/vllm-project/vllm-ascend/pull/25587) and
    [#26606](https://github.com/vllm-project/vllm-ascend/pull/26606) on format and consumer.
