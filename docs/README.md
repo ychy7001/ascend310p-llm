@@ -2,15 +2,19 @@
 
 仓库按"主线 + 方法 + 制品 + 研究 + 回馈"分层。`results/` 放原始采集，`docs/` 只放结论与协议。
 
+[模型、权重、兼容性、性能和上游记录 / Matrix](MATRIX.md)
+
 ## 交付主线
 
 | 线 | 入口 | 状态 |
 |---|---|---|
-| Qwen3.6-35B-A3B（双 310P，W8A8/TP2） | [qwen36/README.md](qwen36/README.md) | 生产交付 |
+| Qwen3.6-35B-A3B（两颗 310P3，W8A8/TP2） | [qwen36/README.md](qwen36/README.md) | 双芯默认交付 |
 | Qwen3.8-Flash-Next（单张 300I DUO，TP2/EP2） | [qwen38/README.md](qwen38/README.md) | 试验 |
 | ASR（Confucius4-R2T2 / Qwen3-ASR，单颗 310P3） | [asr-310p-versioning.md](asr-310p-versioning.md)、[confucius4-r2t2/bring-up.md](confucius4-r2t2/bring-up.md) | 实验，未接入生产 |
 
-Qwen3.6 的具体文档（交付、复现、Graph、MTP、质量、部署矩阵）都在 `qwen36/`，以该目录 README 为准。生产默认档：[qwen36/w8a8-wy-delivery.md](qwen36/w8a8-wy-delivery.md)；满上下文配置：[qwen36/wy-mtp-production-20261108.md](qwen36/wy-mtp-production-20261108.md)。
+Qwen3.6 的具体文档（交付、复现、Graph、MTP、质量、部署矩阵）都在 `qwen36/`，以该目录 README 为准。双芯默认档：[qwen36/w8a8-wy-delivery.md](qwen36/w8a8-wy-delivery.md)；当前配置：[W8A8 262K](qwen36/w8a8-262k.md)；[2026-11-08 历史验证](qwen36/wy-mtp-production-20261108.md)。
+
+Qwen4 离线研究：[Preview 1 固定镜像](qwen4/preview/RUN.md) · [Preview 2 长窗源码](qwen4/window/README.md)。
 
 ## 通用方法与测量
 

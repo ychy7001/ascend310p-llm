@@ -6,11 +6,11 @@
 
 ### Confucius4-R2T2 Issue：WebSocket v1 VAD reset 丢失同帧增量
 
-- 草稿：[upstream-vad-reset-issue.md](../../../ascend-lab/reports/confucius4-r2t2-310p/upstream-vad-reset-issue.md)
+- 原始草稿未公开，公开描述见下方 Issue #13。
 - 影响：开启 VAD 时，VAD speech-end 与同一 chunk 的稳定后缀同时发生，客户端可能丢掉一个或多个已经生成但尚未发送的字符。
 - 复现：公开 `resources/test.wav` 加 1 秒静音、160 ms PCM 实时发送、CUDA、`/asr_stream_api_v1`、`use_vad=true`。
 - 证据：关闭 VAD 保留“酒水”；开启 VAD 重复出现“带酒。”；服务端已生成“带酒水。”。补丁使 v0/v1 都发送“水。”，关闭 VAD 的 v1 对照不变。
-- 本地材料：[v0/v1 最小补丁](../../patches/confucius4-r2t2/preserve-vad-reset-delta.patch)、[无依赖回归](../../../ascend-lab/experiments/confucius4-r2t2-310p/check_vad_reset.py)。原版失败 4/10，补丁版通过 10/10。
+- 本地材料：[v0/v1 最小补丁](../../patches/confucius4-r2t2/preserve-vad-reset-delta.patch)、无依赖回归脚本（未公开）。原版失败 4/10，补丁版通过 10/10。
 - 方案待维护者确认：A 为已验证的单帧补丁，合并同帧增量；B 为未验证的双帧方案，普通帧发增量，reset 帧保留原有尾缀。A 改变 reset 载荷，B 改变帧数。
 - 已提交：[Issue #13](https://github.com/netease-youdao/Confucius4-R2T2/issues/13)；PR 等维护者确认协议预期后再决定。
 

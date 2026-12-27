@@ -6,7 +6,7 @@
 ## 结论摘要
 
 - Qwen4 的 310P 首版不必重做 GDN chunk/recurrent 数学、QSA 稀疏注意力内核、G128 MoE 乘法内核或单请求预算修复；但这些只代表底层代码/算法有复用面，不代表 Qwen4 model wrapper、权重映射、dtype 或 cache wiring 已兼容。
-- Qwen38 与 Qwen4 的主要形状变化是：36→30 个 linear-attention 层、12→10 个 full-attention 层；GDN V head 48→32；full-attention Q head 24→16；MoE expert 512→256、top-k 10→8、intermediate 640→512；HC low-rank 320→256。QSA indexer 的 4/1/128、budget 2048、compress ratio 4 不变。形状和参数来自 Qwen38 checkpoint metadata / 既有测试，以及 [feasibility 报告](/home/ychy/workspace/ascend-lab/reports/qwen4-310p/feasibility-20261204.md:106)；不是把 `qwen4_exp` 源码当作目标模型。
+- Qwen38 与 Qwen4 的主要形状变化是：36→30 个 linear-attention 层、12→10 个 full-attention 层；GDN V head 48→32；full-attention Q head 24→16；MoE expert 512→256、top-k 10→8、intermediate 640→512；HC low-rank 320→256。QSA indexer 的 4/1/128、budget 2048、compress ratio 4 不变。形状和参数来自 Qwen38 checkpoint metadata / 既有测试，以及 内部容量报告（2026-12-04，未公开）；不是把 `qwen4_exp` 源码当作目标模型。
 - 首版应为 TP2/EP2、纯文本、BF16 权重、MTP0、eager、单请求、短上下文；PLE 用 Qwen38 的 file-backed lazy mmap 路径。目标权重估算在 PLE 主机侧、MTP 关闭后为 32.6117 GiB/die，PLE 另需约 38.1870 GiB host storage。前者是权重估算，不含运行时峰值；后者不能用整表 host allocation 填入约 31 GiB RAM 的机器。
 - 第一个阻塞项不是 1M context，也不是 GDN kernel：是 `Qwen4MoeForConditionalGeneration` 的 module tree、checkpoint namespace 到 TP2/EP2 参数的 loader contract，以及 PLE `ple_layer_ids=[2]` 对应 checkpoint `layers.1` 的映射。当前应先做 CPU-only config/header/module contract，再决定设备 smoke。
 
@@ -16,11 +16,11 @@
 
 1. **qwen38**：Qwen3.8-Flash-Next checkpoint、OpenSensor 固定源码 `vllm-ascend@ffa980c1` / `vllm@3ab5dda29`，以及本仓库记录的双 310P 实验。其结构元数据只从 `results/qwen38/tp2-feasibility-20261018/community-config.json` 读取；运行能力只从 qwen38 自己的日志、门禁、补丁和文档得出。
 2. **Qwen4 目标**：`Qwen4MoeForConditionalGeneration` / `qwen4_moe`，只采用 feasibility 报告已核验的 config 与 safetensors header 事实。没有完整目标权重的 NPU 加载或运行。
-3. **`qwen4_exp` 参考代码**：`/home/ychy/workspace/reference/inkling2-vllm-ascend-main` 与配套 vLLM checkout，是另一个代码快照；仅用于补足实现符号/接口细节。其 model class、tensor namespace、shape 或测试结果均不替代 qwen38 实测，也不证明 Qwen4 目标可用。两个本地 HEAD 分别为 `663bdb277747337ebeb0acc5ae479aff5f58b82e`（Ascend）、`8c97cff059fc0d142cbc4acef9fbba62c0e08aed`（vLLM）。
+3. **`qwen4_exp` 参考代码**（`$LAB`、`$ASCEND_REF` 和 `$VLLM_REF` 分别表示内部研究目录及两个参考源码目录）：`$ASCEND_REF` 与配套 vLLM checkout，是另一个代码快照；仅用于补足实现符号/接口细节。其 model class、tensor namespace、shape 或测试结果均不替代 qwen38 实测，也不证明 Qwen4 目标可用。两个本地 HEAD 分别为 `663bdb277747337ebeb0acc5ae479aff5f58b82e`（Ascend）、`8c97cff059fc0d142cbc4acef9fbba62c0e08aed`（vLLM）。
 
 证据标签含义：**source-code verified** = 代码 / 符号可见；**documentation verified** = 文档或 config/header 记载；**issue-PR-commit evidence** = 固定提交 / PR / issue 的范围证据；**experimentally verified** = 仅所指 qwen38 实验通过；**hypothesis-inference** = 根据形状、源码或容量推断，尚未在目标 Qwen4 上验证。四类矩阵中的估算是文件数 / 需对齐的接口数，不是人日。
 
-表格中 `.../` 仅省略参考 Ascend 根目录 `/home/ychy/workspace/reference/inkling2-vllm-ascend-main/vllm_ascend`；例如 `.../_310p/attention/gdn_310.py` 对应该根目录下的完整路径。
+表格中 `.../` 仅省略参考 Ascend 根目录 `$ASCEND_REF/vllm_ascend`；例如 `.../_310p/attention/gdn_310.py` 对应该根目录下的完整路径。
 
 ## 复用矩阵
 
@@ -104,9 +104,9 @@
 |---|---|
 | `mkdir -p reports`；随后用 `apply_patch` 新建目标 Markdown | 成功；只创建 `reports/qwen4-310p-reuse-matrix-20261204.md`。 |
 | `git status --short --untracked-files=all`（ascend310p-llm） | 开始时工作区干净；生成本报告前未改已有文件。 |
-| `git -C /home/ychy/workspace/ascend-lab status --short --untracked-files=all` | 发现该仓库已有多处修改 / untracked，包括 feasibility 报告；本轮仅读取，未改动。 |
+| `git -C $LAB status --short --untracked-files=all` | 发现该仓库已有多处修改 / untracked，包括 feasibility 报告；本轮仅读取，未改动。 |
 | `nl -ba` 读取 `docs/qwen38/`, `patches/qwen38/`, `results/qwen38/` 与 feasibility 报告；`rg --files` 定位固定源码路径 | 只读；记录中引用了对应路径与行号。 |
-| `git -C /home/ychy/workspace/reference/inkling2-vllm-ascend-main rev-parse HEAD`；`git -C /home/ychy/workspace/reference/inkling2-vllm-main rev-parse HEAD` | 分别为 `663bdb277747337ebeb0acc5ae479aff5f58b82e`、`8c97cff059fc0d142cbc4acef9fbba62c0e08aed`；只用于标识分离的参考源码快照。 |
+| `git -C $ASCEND_REF rev-parse HEAD`；`git -C $VLLM_REF rev-parse HEAD` | 分别为 `663bdb277747337ebeb0acc5ae479aff5f58b82e`、`8c97cff059fc0d142cbc4acef9fbba62c0e08aed`；只用于标识分离的参考源码快照。 |
 | `curl -IsS --connect-timeout 3 --max-time 8 https://github.com` | HTTP/2 200，GitHub 页面可达。 |
 | `curl -IsS --connect-timeout 3 --max-time 8 https://huggingface.co` | 3 秒超时；未访问模型权重。 |
 | `curl -fsSL --connect-timeout 3 --max-time 10 https://raw.githubusercontent.com/opensensor/vllm-ascend/ffa980c1d0ac9f31cd1dbbd06cd4bd3286571032/vllm_ascend/_310p/ops/fla/chunk_gated_delta_rule.py \| nl -ba \| sed -n '1,220p'`；`curl -fsSL --connect-timeout 3 --max-time 10 https://raw.githubusercontent.com/opensensor/vllm/3ab5dda29acabea01f6a63d0806bdbbb4a27bde5/vllm/model_executor/models/qwen3_next.py \| nl -ba \| rg -n "class Qwen3|GatedDeltaNet|Qwen3NextAttention|QSA|Indexer|num_key_value_heads|linear_key_head_dim|chunk_size|expert"` | chunk 源码与 Qwen3Next MoE/model symbols 可读；没有保存文件。 |

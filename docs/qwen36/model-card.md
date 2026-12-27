@@ -10,6 +10,8 @@ tags:
   - experimental
 ---
 
+> 历史模型卡快照。以下默认配置与源码链接采用当时口径，不用于选择当前默认部署。请查阅[现行选型表](../MATRIX.md)和 [ModelScope 发布页](https://www.modelscope.cn/models/ychy7001/Qwen3.6-35B-A3B-W4A8-SSZ-MTP-310P)。
+
 # Qwen3.6-35B-A3B W4A8 SSZ + BF16 MTP for Ascend 310P
 
 Qwen3.6-35B-A3B 的自包含量化 checkpoint，面向 Ascend 310P3。Routed experts 量化为 signed INT4（ModelSlim SSZ，per-channel 对称），激活在算子内动态量化为 per-token INT8；其余张量（attention、norm、MTP）保留原始 BF16。

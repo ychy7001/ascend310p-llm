@@ -1,72 +1,45 @@
-# Ascend 310P LLM Inference Adaptation
+# Ascend 310P LLM
 
-English | [中文](README.md)
+[中文](README.md) · English | [Weights, versions & results](docs/MATRIX.md) | [Kernels](https://github.com/Luoshu-Intelligent-Computing/ascend310p-kernels) | [Sources](docs/provenance.md) · [NOTICE](NOTICE)
 
-**[Qwen4-35B-A3B on 310P3: research preview](docs/qwen4/preview/)**:
-offline W4A8 TP1 / W8A8 TP2, weights, pinned image, benchmark and contribution plan.
-Experimental only. Qwen3.6 remains the default delivery.
+Text inference, quantization tools and reproducible experiments on Atlas 300I DUO. TP1 and TP2 count 310P3 chips, not boards. Community work, not an official Huawei, Qwen or vLLM release.
 
-**[Experimental Research Preview 2 — Source Release](docs/qwen4/window/README.en.md)**
+## Choose a model and runtime
 
-W4A8 TP1: 80K+2048 primary, 96K+512 opt-in. [Seven prefill library pairs](https://github.com/Luoshu-Intelligent-Computing/ascend310p-kernels/blob/53cb8385f0d956efd8856aa343c4b97911298fb9/build/window/README.md), CANN 9.3 and locally built INT4 OPP 9.3. Source only, no new image.
+| Model | Status | Profile and limits | Start here |
+|---|---|---|---|
+| Qwen3.6-35B-A3B | **Default for two chips** | W8A8 TP2 · native WY · MTP2 · Decode Graph · eager mask reuse · 262144 | [Image & rollback](docs/qwen36/w8a8-wy-delivery.md) · [Deploy](docs/qwen36/w8a8-262k.md) |
+| Qwen3.6-35B-A3B | Single-chip weights published | W4A8 SSZ TP1 · BF16 MTP · start with 4K C16; C8 is experimental | [ModelScope](https://www.modelscope.cn/models/ychy7001/Qwen3.6-35B-A3B-W4A8-SSZ-MTP-310P) · [Validation](docs/qwen36/README.md) |
+| Qwen3.8-Flash-Next | Two-chip experiment | TP2/EP2 · G128 · C16 · MTP0 · Graph · 16K tested; 32K not scheduled | [Weights & patches](docs/qwen38/README.md) · [Bring-up](docs/qwen38/bring-up.md) |
+| Qwen4-35B-A3B | Preview 1 · pinned image | W4A8 TP1 / W8A8 TP2 · offline, K0 for normal prompts | [Run](docs/qwen4/preview/RUN.md) · [Results](docs/qwen4/preview/README.md) |
+| Qwen4-35B-A3B | Experimental Research Preview 2 — Source Release | W4A8 TP1 · **80K+2048** · 96K+512 opt-in only | [Deploy](docs/qwen4/window/README.en.md) · [Build](runtime/qwen4_window/README.md) |
 
-[Preview 1 weights and image](docs/qwen4/preview/RUN.md) | [Performance, quality and replay](docs/qwen4/preview/README.md) | [Ascend C kernels](https://github.com/Luoshu-Intelligent-Computing/ascend310p-kernels/blob/475fa9e6f0ccbca1fb445941b955425108da8d99/QWEN4.md)
+Qwen4 long context ships as source only. Use Eco W4, the specified BF16 inputs and a local INT4 OPP 9.3 build. One FP16 KV slot, MTP and APC off. No HTTP or multi-turn service. The standalone W8 checkpoint is not interchangeable.
 
-This repository maintains internal inference engine releases, source and qualification records for Atlas 300I DUO (Ascend 310P3): low-bit MoE operators, speculative decoding (MTP), INT8 KV cache (C8), decode graphs, and long-context validation. Every claim links to raw data, and verified results are kept separate from experimental ones.
+Qwen4 weights · [W8A8 TP2 (ModelScope)](https://www.modelscope.cn/models/ychy7001/Qwen4-35B-A3B-W8A8-MTP-310P) · [Eco-Tech W4A8 TP1](https://www.modelscope.cn/models/Eco-Tech/Qwen4-35B-A3B-w4a8)
 
-> Not an official Huawei, Qwen or vLLM release. The code builds on the community [opensensor/vllm-ascend](https://github.com/opensensor/vllm-ascend) 310P W4 work; see [provenance](docs/provenance.md) and [NOTICE](NOTICE). Detailed docs are currently written in Chinese.
+## Qwen4 measurements
 
-A narrative walkthrough of the adaptation work is published on Zhihu (in Chinese): [昇腾 310P 推理适配笔记](https://www.zhihu.com/column/c_2097812513450734740), covering capacity planning, bring-up troubleshooting and operator bug hunts. This repository holds the raw data and reproduction entry points.
+| Profile | Input + output | TTFT (s) | Decode (tok/s) | Generate (tok/s) | Retrieval |
+|---|---:|---:|---:|---:|---:|
+| P1 W4 TP1 B1 K1 | 512+64 | 1.234 | 29.53 | 19.08 | n/a |
+| P1 W8 TP2 B1 K3 | 512+64 | 0.615 | 36.54 | 27.59 | n/a |
+| P1 W4 TP1 B8 K1 | 2752+256 | 7.069 | 96.68 | 26.70 | n/a |
+| P1 W8 TP2 B8 K1 | 2752+256 | 2.909 | 139.50 | 55.12 | n/a |
+| P2 W4 TP1 B1 K0 · 80K | 81920+1120 | 91.24 | 15.60 | n/a | 60/60 |
+| P2 W4 TP1 B1 K0 · 96K | 98304+260 | 112.95 / 111.49 | 14.97 | n/a | 36/36 twice |
 
-## Status
+[Preview 1](docs/qwen4/preview/README.md) uses fixed-length synthetic requests. B1 is a single stream; B8 reports offline batch totals. K is speculative depth. Decode excludes the first token; Generate includes prefill.
+[Preview 2](docs/qwen4/window/README.en.md) uses natural stops on synthetic retrieval tasks, with two distinct 96K prompts. The 2048 / 512 output limits are not actual lengths. These are not paired speed comparisons.
 
-**Default delivery for dual 310P: Qwen3.6-35B-A3B-W8A8 with native WY, MTP2 and eager mask reuse.** See [image, checkpoint, qualification and rollback](docs/qwen36/w8a8-wy-delivery.md). Use W4A8 TP1 for single-card deployments.
+## Find the evidence
 
-| Model | Configuration | Scenario | Status | Entry |
-| --- | --- | --- | --- | --- |
-| Qwen4-35B-A3B | W4A8 TP1 / W8A8 TP2 | Offline research preview | Preview 1 image; Preview 2 W4 source | [Qwen4](docs/qwen4/preview/) |
-| Qwen3.6-35B-A3B | W8A8 + native WY + MTP2 + main-model graph + eager mask reuse, TP2, 262144 context, scheduler concurrency cap 4 | Default dual-card release | Published and verified; 32K cold prefill throughput +7.55%, 540 bitwise-identical FP16 operator comparisons | [W8A8 262K reproduction](docs/qwen36/w8a8-262k.md) |
-| Qwen3.6-35B-A3B | W4A8 + BF16 MTP, TP1, decode graph, 112K | Single-card profile; fallback when two devices are unavailable | Passed startup, generation and long-context retrieval on real 310P3 | [qwen36](docs/qwen36/README.md) |
-| Qwen3.6-35B-A3B | C8 (INT8 KV) | Experimental backend | Relies on an updatable-graph workaround | [C8](docs/qwen36/c8.md) |
-| Qwen3.6-35B-A3B | TP2 C8, batched concurrency, multimodal, formal P95 | — | **Not validated** | — |
-| Qwen3.8-Flash-Next | W4A8 + C16, TP2/EP2 (two 310P), MTP0, decode graph | — | Validated up to 16K; a 32K request could not be scheduled | [qwen38](docs/qwen38/README.md) |
-| Qwen3.8-Flash-Next | MTP, C8, concurrency, full quality eval | — | **Not validated** | — |
+- [Qwen3.6](docs/qwen36/release-validation.md) · Release checks and sampled quality. The default W8 and ModelScope W4 are different artifacts.
+- [Qwen3.8](docs/qwen38/gdn-causal-mask-bug.md) · GDN causal mask fix. See the model guide for checkpoint, patches and scheduling limits.
+- [Qwen4](docs/qwen4/preview/README.md) · TTFT, decode, generation and GSM subsets are separate. Long-context quality and forced capacity use different runs.
 
-## Weights
+## Code and maintenance
 
-| Artifact | Location | Status |
-| --- | --- | --- |
-| Qwen3.6-35B-A3B-W4A8-SSZ-MTP-310P | [ModelScope](https://www.modelscope.cn/models/ychy7001/Qwen3.6-35B-A3B-W4A8-SSZ-MTP-310P) | Published; all 64 files checked by SHA256 ([record](docs/qwen36/release-validation.md)) |
-| Qwen3.8 | Uses community [matteiuspi/Qwen3.8-Flash-Next-W4A16-G128-300i](https://huggingface.co/matteiuspi/Qwen3.8-Flash-Next-W4A16-G128-300i) (Qwen Community License 1.0); weights are not republished, see [qwen38](docs/qwen38/README.md) for download and license notes | — |
+[Runtime](runtime/) and [deployment](deploy/) are separate. [Tools](tools/) convert and check artifacts; [experiments](experimental/) are not defaults. See the [docs](docs/README.md), [archives](results/README.md) and [upstream record](docs/MATRIX.md#upstream).
 
-## Representative results (single stream, fixed protocol, not P95)
-
-- Qwen3.6 MTP2 vs MTP1 (112K graph, 32K in / 256 out): decode 23.20 → 28.94 tok/s (~+24.8%), prefill ~−0.8%.
-- Qwen3.6 MindIEQ long-prefill routing vs stock W4 (median of five alternating runs): 8K +23.29%, 32K +20.69%, decode change < 0.5%.
-- Qwen3.8 TP2 decode graph (512/128, median of three): 13.87 → 16.67 tok/s (~+20%).
-- Qwen3.8 TP2: fixed a causal-mask bug in the community GDN prefill kernel (wrong output at token 56 for T≥64): [write-up](docs/qwen38/gdn-causal-mask-bug.md), [patch](patches/qwen38/gdn-causal-mask-vector.patch), [raw record](results/qwen38/tp2-serving-20261018/README.md).
-
-## Who did what
-
-| Part | Origin |
-| --- | --- |
-| 310P W4 base operators, qwen4_exp model code | Community (matteius / opensensor), original copyright retained |
-| Qwen3.6 adaptation, ModelSlim conversion, BF16 MTP, weight release | This project |
-| C8 paged-KV operators and vLLM integration | This project (experimental) |
-| MindIEQ prefill routing, A8 quantization | This project; external matrix classes stay under the CANN license and are not vendored |
-| GDN state-row bug diagnosis and fix | This project; upstream [vllm-ascend#18730](https://github.com/vllm-project/vllm-ascend/pull/18730) (under review), issue #17856 |
-| GDN WY/FwdH/FwdO rewrite | Upstream PR #17640 (others) |
-| Qwen3.8 TP2 capacity audit, GDN mask fix, budget patch, graph validation | This project, on pinned community forks |
-
-## Layout
-
-`docs/qwen36`, `docs/qwen38`, `results/qwen36`, `results/qwen38` hold per-model docs and raw data. `deploy/` holds the three deployment profiles (see [deploy/README.md](deploy/README.md)). Results directories are indexed in [results/README.md](results/README.md). Shared code lives in `tools/`, `scripts/`, `experimental/`, `native-overlay/`, `runtime/`, `bootstrap/`, `benchmarks/`, `deploy/`, `patches/`. Earlier paths remain reachable through Git history.
-
-## Known limitations
-
-- The default WY/MTP2 main graph uses the qualified 310P compatibility layer. C8 and other experimental profiles are separate from the default release.
-- The public `build-native.sh` has not been run verbatim end to end in a fresh environment.
-- Performance follows each recorded protocol. The mask increment uses real-operator output parity gates, with scope and results preserved in the release record.
-- This repository maintains the internal engine release source, image references and qualification records. Site configuration and credentials are managed by each deployment environment.
-
-License: Apache-2.0. Third-party licenses: see NOTICE.
+Selected community W4 modules retain their attribution and local changes. Model integrations, operators, weights and dependencies have separate origins. [Apache-2.0](LICENSE) · [Qwen4 sources](docs/qwen4/preview/SOURCES.md) · [Technical notes (Chinese)](https://www.zhihu.com/column/c_2097812513450734740)

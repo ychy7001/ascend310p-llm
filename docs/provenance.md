@@ -1,8 +1,21 @@
 # 来源、修改与精度契约
 
+[分型号交付与来源索引 / Scope by model](MATRIX.md) · [Qwen4 方法参考](qwen4/preview/SOURCES.md) · [长窗外部依赖](../runtime/qwen4_window/DEPENDENCIES.md)
+
+## Qwen3.6 W4: imported files and local changes
+
 社区参考：[opensensor/vllm-ascend](https://github.com/opensensor/vllm-ascend)，基于`0637d3baa6bc2000ba6433b301f233c6516847b4`。感谢matteius及vLLM贡献者的310P W4实现。原文件SPDX与版权声明保留，没有将原作者填写为新增提交的Co-author。
 
-`runtime/vllm_ascend/models/qwen4_exp/`为经过a2测试的社区模块子集，并非整个社区模型。`w4_moe.py`、`w4_backend_policy.py`等含本地ModelSlim metadata/backend适配；非专家执行和FP16驻留策略亦有实验修改。`native-overlay/`为a2实际构建源码的三个算子家族快照，不是未经修改的社区commit：包含per-token activation pack、融合SwiGLU pack和per-channel跨K累加。来源revision只能标识基础。`runtime-source-sha256.json`固定首发历史快照，不会随着后续调优重写；当前N128/C8/MTP/Graph核心源码与启动器清单见`source-snapshot-20261013.json`，结合Git历史追踪修改。
+以 [0637d3ba](https://github.com/opensensor/vllm-ascend/tree/0637d3baa6bc2000ba6433b301f233c6516847b4) 和本仓 e38477cd 的 Git blob 对照。仅比较下列目录的同路径文件，不据此判断所有模块的作者或许可。
+
+| Local scope | Identical / 完全相同 | Different / 与基线不同 |
+|---|---|---|
+| [qwen4_exp](../runtime/vllm_ascend/models/qwen4_exp/) | 4: dtype_policy, grouped_expert_dispatch, moe, weight_mapping | 4: `__init__`, w4_backend_policy, w4_moe, w4a8_int4 (Python) |
+| [native-overlay](../native-overlay/csrc/gmm/) | 20 of 26 | 6: INT4 matmul schedule and kernel, pack tiling header and source, pack and SwiGLU pack kernels |
+
+The snapshot contains both reused and modified files. Attribution to the W4 contributors applies to these inputs, not to the entire project. Retain the original headers and [NOTICE](../NOTICE).
+
+`runtime/vllm_ascend/models/qwen4_exp/`为经过设备测试的社区模块子集，并非整个社区模型。`w4_moe.py`、`w4_backend_policy.py`等含本地ModelSlim metadata/backend适配；非专家执行和FP16驻留策略亦有实验修改。`native-overlay/`为实际构建源码的三个算子家族快照，不是未经修改的社区commit：包含per-token activation pack、融合SwiGLU pack和per-channel跨K累加。来源revision只能标识基础。`runtime-source-sha256.json`固定首发历史快照，不会随着后续调优重写；当前N128/C8/MTP/Graph核心源码与启动器清单见`source-snapshot-20261013.json`，结合Git历史追踪修改。
 
 `runtime/vllm_ascend/models/qwen36_w4_patch.py`为独立Qwen3.6适配：替换routed experts、处理checkpoint加载、TP专家所有权和BF16 MTP。公开首版采用已验证的普通W4路径，不启用未通过广泛性能门禁的fused down-reduce候选。`tools/`中的量化与测试、`experimental/`中的C8为独立实验模块。
 
