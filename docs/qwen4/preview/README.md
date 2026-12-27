@@ -1,10 +1,57 @@
 # Qwen4-35B-A3B on Ascend 310P3 | Experimental Research Preview
 
-2026-12-27。离线 vLLM V1 研究记录，非生产版本、服务 SLA 或权重发布。
+2026-12-27。非官方、离线 vLLM V1 实验，不是生产版本或服务 SLA。
 W4A8 TP1 用一个芯片，W8A8 TP2 用两个芯片。K0 关闭推测，K1/K3 分别为
-MTP 深度 1/3。以下为不同阶段的独立实验，不能组合成一个产品档位。
+MTP 深度 1/3。[镜像与运行命令](RUN.md) · [W8 权重](https://www.modelscope.cn/models/ychy7001/Qwen4-35B-A3B-W8A8-MTP-310P) ·
+[Eco W4](https://www.modelscope.cn/models/Eco-Tech/Qwen4-35B-A3B-w4a8) · [来源与许可边界](SOURCES.md)
 
-## 如何复算
+## Offline preview | current image
+
+Ascend 310P3, x86_64, CANN 9.2.1, vLLM 0.32.0. Use the [pinned image and checkpoint instructions](RUN.md).
+This is a custom V1 worker, **not** an upstream model support claim. No HTTP service, prefix
+caching or 96K context in this image profile. The image includes additional native dependencies;
+the two source repositories alone are not a reproducible image build.
+
+| Profile | Input + output (total) | TTFT s | Input/TTFT | Decode tok/s | Generate tok/s |
+|---|---:|---:|---:|---:|---:|
+| W4 TP1 B1 K1 | 512+64 | 1.234 | 415.0 | 29.53 | 19.08 |
+| W8 TP2 B1 K3 | 512+64 | 0.615 | 832.0 | 36.54 | 27.59 |
+| W4 TP1 B8 K1 | 2752+256 | 7.069 | 389.3 | 96.68 | 26.70 |
+| W8 TP2 B8 K1 | 2752+256 | 2.909 | 946.1 | 139.50 | 55.12 |
+
+[Synthetic workload](../../../benchmarks/ascend310p/qwen4_preview.py): greedy, ignore EOS,
+one warmup then four trials. B8 is one offline batch, inputs 512 down to 176 in steps
+of 48, output 32 per request. W8 B8 uses packed prefill. Decode excludes each first
+token and uses a shared start to last finish. Generate uses the full generate call.
+Input rate uses total prompt tokens divided by mean TTFT. These intervals overlap.
+Recompute [these timings](packaged.json) with `python3 docs/qwen4/preview/compare.py`.
+
+K0 is the default for normal prompts. On a separate 64-question GSM8K subset
+(512 output cap, normal stop and strict final numeric format), W4 K0/K1 scored
+61/59 and W8 K0/K3 scored 60/61 out of 64. MTP can change outputs and truncation.
+This is not a full benchmark or evidence of quality parity with BF16.
+
+## Contributor plan
+
+This is our proposed scope, not a vLLM-Ascend roadmap or a request to reserve work.
+
+1. Available here: [model runtime](../../../runtime/vllm_ascend/_310p/models/qwen4/),
+   [W8 export](../../../tools/export_qwen4_w8.py), [Eco repacking](../../../tools/cache_qwen4_eco.py),
+   [kernel sources and gates](https://github.com/Luoshu-Intelligent-Computing/ascend310p-kernels/blob/b6d5540b2c453f571301b5904c5849128178b902/QWEN4.md).
+2. First proposed upstream unit: signed N16 W4 expert expansion for eligible MoE prefill,
+   including a caller, metadata checks, fallback and tests. [Standalone device evidence](https://github.com/Luoshu-Intelligent-Computing/ascend310p-kernels/blob/b6d5540b2c453f571301b5904c5849128178b902/gates/w4-expand/310p3-20261227.json)
+   uses CANN 9.3.0.P036, **not** this image. No integrated speedup claimed.
+3. Coordinate with [#25070](https://github.com/vllm-project/vllm-ascend/issues/25070),
+   [#25587](https://github.com/vllm-project/vllm-ascend/pull/25587) and
+   [#26606](https://github.com/vllm-project/vllm-ascend/pull/26606) on format and consumer.
+   Evaluate W8 TP2 and QSA separately; require quality, memory and scheduler checks
+   before widening scope. No replacement scheduler proposed upstream.
+
+## Historical experiments | 以下不是当前镜像成绩
+
+下面的快照使用不同输入、配置或工具链，不能组合成一个产品档位。
+
+### 如何复算历史数据
 
 从仓库根目录运行 `python3 docs/qwen4/preview/recompute.py`。仅依赖 Python 标准库。
 [计时数据](timings.json)中每条记录有原件和构建清单 SHA256，时间单位秒。
@@ -99,4 +146,4 @@ W4 TP1 单请求长窗另用实验副本、不同显存策略和容量。每行�
 - W4 改变投影、分块或多轮历史计算方式可能改变答案。66053 输入的币种修订题出现过
   USD/GBP 分歧。已有恢复实验不能证明任意会话一致；未开放自动前缀缓存。
 - W4 96K 观测到整芯空闲仅约 2.2 GB，不承诺峰值、多请求容量或长稳。
-  公开输入重跑、最终代码构建、权重和镜像分发、服务并发及上游集成仍须独立验收。
+  历史长窗路径未包含在本次预览交付；服务并发及上游集成仍须独立验收。

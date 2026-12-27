@@ -2,6 +2,9 @@
 
 [English](README.en.md) | 中文
 
+**[Qwen4-35B-A3B 310P3 研究预览](docs/qwen4/preview/)**：W4A8 TP1 / W8A8 TP2
+离线复现、权重和镜像、基准与贡献计划。仅此研究分支，不替换默认交付。
+
 本仓库维护 Atlas 300I DUO（Ascend 310P3）内部推理引擎的交付镜像、源码与验收记录：低比特 MoE 算子、推测解码（MTP）、INT8 KV（C8）、Decode Graph 与长上下文验证。所有结论附原始数据，并明确区分「已验证」与「实验/未验证」。
 
 > 本项目不是华为、Qwen 或 vLLM 官方发布。源码基于社区 [opensensor/vllm-ascend](https://github.com/opensensor/vllm-ascend) 的 310P W4 实现，见 [来源与署名](docs/provenance.md) 与 [NOTICE](NOTICE)。

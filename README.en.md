@@ -2,6 +2,10 @@
 
 English | [中文](README.md)
 
+**[Qwen4-35B-A3B on 310P3: research preview](docs/qwen4/preview/)**:
+offline W4A8 TP1 / W8A8 TP2, weights, pinned image, benchmark and contribution plan.
+This branch does not replace the default release.
+
 This repository maintains internal inference engine releases, source and qualification records for Atlas 300I DUO (Ascend 310P3): low-bit MoE operators, speculative decoding (MTP), INT8 KV cache (C8), decode graphs, and long-context validation. Every claim links to raw data, and verified results are kept separate from experimental ones.
 
 > Not an official Huawei, Qwen or vLLM release. The code builds on the community [opensensor/vllm-ascend](https://github.com/opensensor/vllm-ascend) 310P W4 work; see [provenance](docs/provenance.md) and [NOTICE](NOTICE). Detailed docs are currently written in Chinese.
