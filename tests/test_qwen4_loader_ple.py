@@ -57,6 +57,41 @@ def _write_safetensors(path: Path, tensors: dict[str, tuple[list[int], bytes]]) 
 
 
 class Qwen4LoaderContractTest(unittest.TestCase):
+    def test_decode_rechecks_metadata_and_never_silently_repairs(self):
+        import torch
+        from vllm_ascend._310p.models.qwen4.decode_ple import DecodePle
+
+        config = _config()
+        config["text_config"]["eos_token_id"] = 4
+        meta = qwen4_ple_hash_metadata(config, 2)
+        banks = {"ple_embedding.layer_multipliers": torch.tensor(meta.multipliers),
+                 "ple_embedding.ngram_heads_vocab_sizes": torch.tensor(meta.vocab_sizes),
+                 "ple_embedding.ngram_heads_offsets": torch.tensor(meta.offsets)}
+
+        class Rows:
+            @staticmethod
+            def lookup_rows(ids, *, prefetch):
+                if not prefetch:
+                    raise AssertionError("missing prefetch")
+                return (ids % 997).unsqueeze(-1).expand(-1, -1, 128)
+
+        before, now = torch.tensor([2, 4]), torch.tensor([9, 7])
+        stage = DecodePle(config, 2, banks, Rows(), prefetch=True)
+        self.assertEqual(stage.restored, [])
+        ref = stage(before, now)
+        self.assertEqual(ref.shape, (2, 2048))
+        self.assertTrue(torch.equal(ref, stage(torch.tensor([99, 4]), now)))
+        name = "ple_embedding.layer_multipliers"
+        banks[name] = banks[name].bfloat16().long()
+        with self.assertRaises(ValueError):
+            DecodePle(config, 2, banks, Rows())
+        repaired = DecodePle(config, 2, banks, Rows(), prefetch=True, allow_bf16_rounding=True)
+        self.assertEqual(repaired.restored, ["layer_multipliers"])
+        self.assertTrue(torch.equal(ref, repaired(before, now)))
+        banks[name][0] += 1
+        with self.assertRaises(ValueError):
+            DecodePle(config, 2, banks, Rows(), allow_bf16_rounding=True)
+
     def test_config_layer_two_maps_to_checkpoint_layer_one(self) -> None:
         config = _config()
         name = (
@@ -149,6 +184,22 @@ class LazyPleEmbeddingTest(unittest.TestCase):
                 store.lookup_row(-1)
             with self.assertRaises(IndexError):
                 store.lookup_row(8)
+
+    def test_batched_bf16_preload_preserves_payload_and_order(self) -> None:
+        import torch
+
+        ids = torch.tensor([[3, 0, 2, 0]])
+        with LazyPleEmbedding(self.directory, 8, 2, 2, random_access=True) as store:
+            plain = store.lookup_rows(ids)
+            result = store.lookup_rows(ids, prefetch=True)
+            self.assertTrue(torch.equal(store.lookup_rows(ids.repeat(129, 1), prefetch=True),
+                                        result.repeat(129, 1, 1)))
+            with self.assertRaises(PleShardUnavailableError):
+                store.lookup_rows(torch.tensor([0, 4]), prefetch=True)
+        self.assertTrue(torch.equal(plain, result))
+        self.assertEqual(result.view(torch.int16).tolist(), [[[6, 7], [0, 1], [4, 5], [0, 1]]])
+        with self.assertRaises(RuntimeError):
+            store.lookup_rows(ids)
 
     def test_exception_exit_releases_open_mapping(self) -> None:
         store = LazyPleEmbedding(self.directory, num_embeddings=8, embedding_dim=2, split_ngram_parts=2)

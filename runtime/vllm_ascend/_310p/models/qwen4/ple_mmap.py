@@ -84,6 +84,17 @@ def qwen4_ngram_row_ids(
     return tuple(ids)
 
 
+def hint_row(mapping, start, width):
+    """Ask the kernel for only the pages touched by this row. Reads remain authoritative."""
+    if hasattr(mapping, "madvise") and hasattr(mmap, "MADV_WILLNEED"):
+        offset = start - start % mmap.PAGESIZE
+        try:
+            mapping.madvise(mmap.MADV_WILLNEED, offset, start + width - offset)
+        except OSError:
+            # An unsupported advisory request is not a missing PLE row.
+            pass
+
+
 class LazyPleEmbedding:
     """Map a PLE shard on first row access and retain it until ``close``.
 
@@ -100,6 +111,8 @@ class LazyPleEmbedding:
         split_ngram_parts: int = 128,
         index_filename: str = DEFAULT_INDEX_FILENAME,
         tensor_name: str = DEFAULT_TENSOR_NAME,
+        *,
+        random_access: bool = False,
     ) -> None:
         if num_embeddings <= 0 or embedding_dim <= 0 or split_ngram_parts <= 0:
             raise ValueError("PLE geometry values must be positive")
@@ -110,6 +123,7 @@ class LazyPleEmbedding:
         self.split_ngram_parts = int(split_ngram_parts)
         self.rows_per_shard = math.ceil(self.num_embeddings / self.split_ngram_parts)
         self.tensor_name = tensor_name
+        self.random_access = random_access
         self._weight_map: dict[str, str] | None = None
         self._mapped: dict[int, _MappedShard] = {}
         self._closed = False
@@ -181,6 +195,8 @@ class LazyPleEmbedding:
                 access=mmap.ACCESS_READ,
                 offset=aligned_start,
             )
+            if self.random_access and hasattr(mapping, "madvise") and hasattr(mmap, "MADV_RANDOM"):
+                mapping.madvise(mmap.MADV_RANDOM)
             mapped = _MappedShard(handle, mapping, prefix_bytes, rows, name)
             self._mapped[shard_index] = mapped
             return mapped
@@ -190,7 +206,7 @@ class LazyPleEmbedding:
             handle.close()
             raise
 
-    def lookup_row(self, row_id: int | None) -> bytes:
+    def _locate(self, row_id: int | None) -> tuple[mmap.mmap, int]:
         if self._closed:
             raise RuntimeError("PLE mmap store is closed")
         if row_id is None:
@@ -208,7 +224,36 @@ class LazyPleEmbedding:
             )
         row_bytes = self.embedding_dim * 2
         start = shard.prefix_bytes + local_row * row_bytes
-        return shard.mapping[start : start + row_bytes]
+        return shard.mapping, start
+
+    def lookup_row(self, row_id: int | None) -> bytes:
+        region, start = self._locate(row_id)
+        return region[start : start + self.embedding_dim * 2]
+
+    def lookup_rows(self, ids, *, prefetch=False):
+        """Return owned BF16 rows; submit the entire decode read set before touching it."""
+        import torch
+
+        if self._closed:
+            raise RuntimeError("PLE mmap store is closed")
+        if ids.device.type != "cpu" or ids.dtype not in (torch.int32, torch.int64):
+            raise TypeError("expected CPU integer PLE ids")
+        if not ids.numel():
+            return torch.empty((*ids.shape, self.embedding_dim), dtype=torch.bfloat16)
+        width = self.embedding_dim * 2
+        data = bytearray()
+        # Long-lived tuples for every prompt row can trigger a full Python
+        # GC on a memory-constrained worker. Bound their live count per wave.
+        rows = ids.flatten().tolist()
+        for first in range(0, len(rows), 256):
+            spans = [self._locate(row) for row in rows[first:first+256]]
+            if prefetch:
+                for region, start in spans:
+                    hint_row(region, start, width)
+            for region, start in spans:
+                data.extend(region[start:start + width])
+            spans.clear()
+        return torch.frombuffer(data, dtype=torch.bfloat16).view(*ids.shape, self.embedding_dim)
 
     def close(self) -> None:
         if self._closed:
