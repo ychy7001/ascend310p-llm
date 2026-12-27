@@ -14,7 +14,7 @@
 | [mistral.rs](https://github.com/EricLBuehler/mistral.rs/tree/3de766de0d2742f8362eef532d76f2be354bf9aa) | 分页设计，不集成其运行时 | MIT |
 
 [复现说明](RUN.md)列出原模型、Eco 和 W8 来源及版本。算子参考见
-[310P3 kernels](https://github.com/Luoshu-Intelligent-Computing/ascend310p-kernels/blob/b6d5540b2c453f571301b5904c5849128178b902/QWEN4.md)。
+[310P3 kernels](https://github.com/Luoshu-Intelligent-Computing/ascend310p-kernels/blob/475fa9e6f0ccbca1fb445941b955425108da8d99/QWEN4.md)。
 镜像基于 `quay.io/ascend/vllm-ascend@sha256:275dae794a5452eb85e0b13cddd32becc486bdc12ab1ae650635247a0863182c`，
 含另行编译的 WY、INT4 依赖及算子包。源码许可不覆盖模型、分词器远程代码、驱动、CANN、
 基础镜像及其他第三方制品。使用或再分发前应逐项核对适用条款。

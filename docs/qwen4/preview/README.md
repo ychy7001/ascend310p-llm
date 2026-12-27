@@ -95,11 +95,11 @@ This is our proposed scope, not a vLLM-Ascend roadmap or a request to reserve wo
 
 1. Available here: [model runtime](../../../runtime/vllm_ascend/_310p/models/qwen4/),
    [W8 export](../../../tools/export_qwen4_w8.py), [Eco repacking](../../../tools/cache_qwen4_eco.py),
-   [kernel sources and gates](https://github.com/Luoshu-Intelligent-Computing/ascend310p-kernels/blob/0549d1ce3e6b236c185040573ba1c3fb63a1b8a7/QWEN4.md).
+   [kernel sources and gates](https://github.com/Luoshu-Intelligent-Computing/ascend310p-kernels/blob/475fa9e6f0ccbca1fb445941b955425108da8d99/QWEN4.md).
 2. First proposed upstream unit: signed N16 W4 expert expansion for eligible MoE prefill,
-   including a caller, metadata checks, fallback and tests. [Standalone device evidence](https://github.com/Luoshu-Intelligent-Computing/ascend310p-kernels/blob/b6d5540b2c453f571301b5904c5849128178b902/gates/w4-expand/310p3-20261227.json)
+   including a caller, metadata checks, fallback and tests. [Standalone device evidence](https://github.com/Luoshu-Intelligent-Computing/ascend310p-kernels/blob/475fa9e6f0ccbca1fb445941b955425108da8d99/gates/w4-expand/310p3-20261227.json)
    uses CANN 9.3.0.P036, **not** this image.
-   [Separate custom consumer](https://github.com/Luoshu-Intelligent-Computing/ascend310p-kernels/blob/0549d1ce3e6b236c185040573ba1c3fb63a1b8a7/QWEN4.md#fixed-consumer-whole-model-comparison):
+   [Separate custom consumer](https://github.com/Luoshu-Intelligent-Computing/ascend310p-kernels/blob/475fa9e6f0ccbca1fb445941b955425108da8d99/QWEN4.md#fixed-consumer-whole-model-comparison):
    direct INT4 to expanded input/TTFT 565.32 to 932.64 at 4096, 528.53 to
    936.14 at 7936. Pipelining alone: +3.97% / +1.89%. Off/on logits differ;
    not the cached run below, not an upstream result.
