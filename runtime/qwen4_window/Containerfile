@@ -1,0 +1,7 @@
+ARG BASE
+FROM ${BASE}
+COPY payload/ /opt/window/
+RUN test ! -e /kit && test ! -e /opt/int4/qwen36_int4_custom.so && mkdir -p /opt/int4 && ln -s /opt/window/kit /kit && ln -s /opt/window/qwen36_int4_custom.so /opt/int4/qwen36_int4_custom.so
+ENV TASK_QUEUE_ENABLE=0 HF_HUB_OFFLINE=1 VLLM_NO_USAGE_STATS=1 ASCEND_RT_VISIBLE_DEVICES=0
+ENTRYPOINT ["/bin/bash","/opt/window/entry.sh"]
+CMD ["check"]

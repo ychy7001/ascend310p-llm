@@ -6,7 +6,11 @@ English | [中文](README.md)
 offline W4A8 TP1 / W8A8 TP2, weights, pinned image, benchmark and contribution plan.
 Experimental only. Qwen3.6 remains the default delivery.
 
-[Weights and pinned image](docs/qwen4/preview/RUN.md) | [Performance, quality and replay](docs/qwen4/preview/README.md) | [Ascend C kernels](https://github.com/Luoshu-Intelligent-Computing/ascend310p-kernels/blob/475fa9e6f0ccbca1fb445941b955425108da8d99/QWEN4.md)
+**[Experimental Research Preview 2 — Source Release](docs/qwen4/window/README.en.md)**
+
+W4A8 TP1: 80K+2048 primary, 96K+512 opt-in. [Seven prefill library pairs](https://github.com/Luoshu-Intelligent-Computing/ascend310p-kernels/blob/53cb8385f0d956efd8856aa343c4b97911298fb9/build/window/README.md), CANN 9.3 and locally built INT4 OPP 9.3. Source only, no new image.
+
+[Preview 1 weights and image](docs/qwen4/preview/RUN.md) | [Performance, quality and replay](docs/qwen4/preview/README.md) | [Ascend C kernels](https://github.com/Luoshu-Intelligent-Computing/ascend310p-kernels/blob/475fa9e6f0ccbca1fb445941b955425108da8d99/QWEN4.md)
 
 This repository maintains internal inference engine releases, source and qualification records for Atlas 300I DUO (Ascend 310P3): low-bit MoE operators, speculative decoding (MTP), INT8 KV cache (C8), decode graphs, and long-context validation. Every claim links to raw data, and verified results are kept separate from experimental ones.
 
@@ -20,7 +24,7 @@ A narrative walkthrough of the adaptation work is published on Zhihu (in Chinese
 
 | Model | Configuration | Scenario | Status | Entry |
 | --- | --- | --- | --- | --- |
-| Qwen4-35B-A3B | W4A8 TP1 / W8A8 TP2 | Offline research preview | Tested image; 96K is a separate capacity study | [Qwen4](docs/qwen4/preview/) |
+| Qwen4-35B-A3B | W4A8 TP1 / W8A8 TP2 | Offline research preview | Preview 1 image; Preview 2 W4 source | [Qwen4](docs/qwen4/preview/) |
 | Qwen3.6-35B-A3B | W8A8 + native WY + MTP2 + main-model graph + eager mask reuse, TP2, 262144 context, scheduler concurrency cap 4 | Default dual-card release | Published and verified; 32K cold prefill throughput +7.55%, 540 bitwise-identical FP16 operator comparisons | [W8A8 262K reproduction](docs/qwen36/w8a8-262k.md) |
 | Qwen3.6-35B-A3B | W4A8 + BF16 MTP, TP1, decode graph, 112K | Single-card profile; fallback when two devices are unavailable | Passed startup, generation and long-context retrieval on real 310P3 | [qwen36](docs/qwen36/README.md) |
 | Qwen3.6-35B-A3B | C8 (INT8 KV) | Experimental backend | Relies on an updatable-graph workaround | [C8](docs/qwen36/c8.md) |

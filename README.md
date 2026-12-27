@@ -5,7 +5,11 @@
 **[Qwen4-35B-A3B 310P3 研究预览](docs/qwen4/preview/)**：W4A8 TP1 / W8A8 TP2
 离线量化推理，分别使用单芯和同卡双芯。属于实验功能，默认交付仍为 Qwen3.6。
 
-[权重与固定镜像](docs/qwen4/preview/RUN.md) · [性能、精度与复算](docs/qwen4/preview/README.md) · [Ascend C 算子](https://github.com/Luoshu-Intelligent-Computing/ascend310p-kernels/blob/475fa9e6f0ccbca1fb445941b955425108da8d99/QWEN4.md)
+**[Experimental Research Preview 2 — Source Release](docs/qwen4/window/README.md)**
+
+W4A8 TP1：80K+2048 主档，96K+512 显式实验档。使用[七对预填充库](https://github.com/Luoshu-Intelligent-Computing/ascend310p-kernels/blob/53cb8385f0d956efd8856aa343c4b97911298fb9/build/window/README.md)、CANN 9.3 与本地构建的 INT4 OPP 9.3。仅发布源码，不发布新镜像。
+
+[Preview 1 权重与固定镜像](docs/qwen4/preview/RUN.md) · [性能、精度与复算](docs/qwen4/preview/README.md) · [Ascend C 算子](https://github.com/Luoshu-Intelligent-Computing/ascend310p-kernels/blob/475fa9e6f0ccbca1fb445941b955425108da8d99/QWEN4.md)
 
 本仓库维护 Atlas 300I DUO（Ascend 310P3）内部推理引擎的交付镜像、源码与验收记录：低比特 MoE 算子、推测解码（MTP）、INT8 KV（C8）、Decode Graph 与长上下文验证。所有结论附原始数据，并明确区分「已验证」与「实验/未验证」。
 
@@ -19,7 +23,7 @@
 
 | 模型 | 配置 | 适用场景 | 状态 | 入口 |
 | --- | --- | --- | --- | --- |
-| Qwen4-35B-A3B | W4A8 TP1 / W8A8 TP2 | 离线研究预览 | 固定镜像已测，96K 仅为独立容量实验 | [Qwen4](docs/qwen4/preview/) |
+| Qwen4-35B-A3B | W4A8 TP1 / W8A8 TP2 | 离线研究预览 | 首版固定镜像，Preview 2 提供 W4 源码 | [Qwen4](docs/qwen4/preview/) |
 | Qwen3.6-35B-A3B | W8A8 + native WY + MTP2 + 主模型 Graph + eager mask 复用，TP2，262144 上下文，调度并发上限 4 | 双卡默认交付 | registry 已发布并验证；32K 冷 Prefill +7.55%，540 次真实算子 FP16 逐位一致 | [W8A8 262K 复现](docs/qwen36/w8a8-262k.md) |
 | Qwen3.6-35B-A3B | W4A8 + BF16 MTP，TP1，Decode Graph，112K | 单卡档；双卡资源不足时的降级档 | 已在真实 310P3 通过启动、生成、长检索门禁 | [qwen36](docs/qwen36/README.md) |
 | Qwen3.6-35B-A3B | C8（INT8 KV） | 实验后端 | 依赖 updatable-graph 补丁 | [C8](docs/qwen36/c8.md) |

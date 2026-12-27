@@ -83,7 +83,9 @@ def arguments(argv=None):
     parser.add_argument("--eco", type=Path, help="Eco-Tech checkpoint for W4 TP1")
     parser.add_argument("--extension", type=Path, help="verified native INT4 library for W4 TP1")
     parser.add_argument("--mtp", type=int, choices=range(4), default=0)
-    parser.add_argument("--capacity", type=int, default=1024)
+    parser.add_argument("--capacity", type=int, default=None)
+    parser.add_argument("--w4-8k", action="store_true",
+                        help="experimental single-request Eco W4 K0, max 8192 input and 64 output tokens")
     parser.add_argument("--kv-int8", action="store_true", help="opt in to paged decode with INT8 KV")
     parser.add_argument("--packed-prefill", action="store_true", help="share token-wise prompt projections")
     parser.add_argument("--decode-kit", type=Path, help="trusted decode build root; use a tested profile")
@@ -104,11 +106,20 @@ def arguments(argv=None):
                         help="resident request slots (defaults to the number of prompts)")
     parser.add_argument("prompts", nargs="+")
     args = parser.parse_args(argv)
+    if args.w4_8k:
+        if (args.capacity is not None or args.max_seqs not in (None, 1) or len(args.prompts) != 1
+                or args.eco is None or args.extension is None or args.mtp or args.kv_int8
+                or args.packed_prefill or args.decode_kit or args.pack_shared or args.join_projections
+                or args.fuse_shared or any(getattr(args, k) for k in KIT) or not 1 <= args.max_tokens <= 64):
+            parser.error("--w4-8k requires one plain Eco W4 K0 request, no capacity override, output 1..64")
+        args.capacity = 8448
+    elif args.capacity is None:
+        args.capacity = 1024
     if not args.max_seqs:
         args.max_seqs = 8 if args.decode_kit and args.capacity == 1024 else len(args.prompts)
     if len(args.prompts) > args.max_seqs or args.max_seqs > 8 or any(not s.strip() for s in args.prompts):
         parser.error("pass one to eight nonempty prompts, up to --max-seqs")
-    if not 16 <= args.capacity <= 4096 or not 1 <= args.max_tokens < args.capacity:
+    if not args.w4_8k and (not 16 <= args.capacity <= 4096 or not 1 <= args.max_tokens < args.capacity):
         parser.error("need 16..4096 capacity and a smaller positive output budget")
     paged = args.capacity + args.mtp > 2048
     if (paged and args.max_seqs != 1) or ((args.kv_int8 or args.qsa_pages_dir) and not paged):
@@ -159,6 +170,8 @@ def main():
             tokens = engine.get_tokenizer().apply_chat_template(
                 [{"role": "user", "content": prompt}], add_generation_prompt=True,
                 reasoning_effort="off", tokenize=True, return_dict=False)
+            if args.w4_8k and len(tokens) > 8192:
+                raise SystemExit("input including chat template exceeds 8192 tokens")
             if len(tokens) + args.max_tokens > args.capacity:
                 raise SystemExit(f"prompt {index+1} plus the output budget exceeds capacity")
             requests.append(dict(prompt_token_ids=list(tokens)))

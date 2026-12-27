@@ -1,5 +1,19 @@
-Ascend 310P Qwen3.6 research implementation
+Ascend 310P Qwen3.6 and Qwen4 research implementations
 Copyright 2026 ychy7001 and contributors.
+
+For Qwen4 see docs/qwen4/preview/SOURCES.md and docs/qwen4/window/.
+The vendor runtime, WY implementation, installed INT4 operator package,
+model weights and preconverted caches are external dependencies. This
+repository does not grant distribution rights to those artifacts.
+
+Qwen4 W4 long windows: local changes select fixed capacity profiles and
+prefill kernels and add a CHANNEL_ACCUM synchronization in the isolated
+INT4 build inputs. The 9.3 and legacy 9.1 operator manifests describe
+separately supplied packages. The 9.3 build uses Catlass 41bf90da
+(CANN Open Software License Agreement Version 2.0) and third-party build
+inputs including Abseil, Protobuf, nlohmann/json and makeself. See
+runtime/qwen4_window/DEPENDENCIES.md. Preserve applicable notices when
+preparing local builds. No operator packages are shipped in this source.
 
 This repository reuses Apache-2.0 code from opensensor/vllm-ascend,
 based on revision 0637d3baa6bc2000ba6433b301f233c6516847b4.

@@ -30,6 +30,11 @@ def worker_args(source, banks, *, eco=None, extension=None, capacity=1024, max_s
     """Keep the context open while the engine and tokenizer are in use."""
     if (eco is None) != (extension is None):
         raise ValueError("W4 needs both an Eco checkpoint and the native INT4 extension")
+    if capacity > 4096 and (
+            capacity != 8448 or eco is None or max_seqs != 1 or mtp or kv_int8 or packed_prefill
+            or join_projections or pack_shared or fuse_shared or any(d is not None for d in (
+                merge_dir, hc_dir, gdn_dir, vector_dir, gate_dir, pages_dir, route_dir, router_dir, scale_dir))):
+        raise ValueError("long profile requires plain Eco W4 K0, FP16 KV, one slot, capacity 8448")
     if capacity < 16:
         raise ValueError("unsupported Qwen4 graph limits")
     _, paged = graph_layout(capacity, max_seqs, mtp, kv_int8=kv_int8)

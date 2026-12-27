@@ -59,8 +59,9 @@ def prompt_packs(new):
 
 def graph_layout(capacity, max_seqs, depth, *, kv_int8=False):
     """Return the physical capacity and whether to allocate private QSA pages."""
+    long_k0 = capacity == 8448 and max_seqs == 1 and depth == 0 and not kv_int8
     if (depth not in (0, 1, 2, 3) or not 1 <= max_seqs <= 8
-            or not 1 <= capacity <= 4096):
+            or not (1 <= capacity <= 4096 or long_k0)):
         raise ValueError("invalid Qwen4 worker dimensions")
     # Verification may speculatively write K rows beyond the last logical slot.
     size = capacity + depth
