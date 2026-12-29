@@ -1,0 +1,170 @@
+[
+  {
+    "n": 4096,
+    "output": 260,
+    "reason": "stop",
+    "answer": true,
+    "cold": true,
+    "ok": true,
+    "ttft": 5.447757720947266,
+    "span": 16.54046320170164,
+    "prompt": "76087af06a4725d950479d98edafac77561463298822a7f0ee83ab169cee99a0",
+    "tokens": "2ededb158cc828347719f7ed37b3652ead1fd21123726d187aa1b98412e811d9",
+    "stats": {
+      "graph": true,
+      "prefill": 1,
+      "waves": 259,
+      "slot": 4354,
+      "length": 4355,
+      "peak": 28458937344,
+      "rank": 0
+    }
+  },
+  {
+    "n": 81920,
+    "output": 2048,
+    "reason": "length",
+    "answer": true,
+    "cold": true,
+    "ok": true,
+    "ttft": 89.73881697654724,
+    "span": 131.0773798879236,
+    "prompt": "eb107f5cad32ca0a6346d7c5977e387f2c49222b26537f988cf45713fba2fab2",
+    "tokens": "c3e92fdb178cd02ca7c1d785c341e53b2f99025ba16d4fbcabf964f81e6fd91b",
+    "stats": {
+      "graph": true,
+      "prefill": 2,
+      "waves": 2306,
+      "slot": 83966,
+      "length": 83967,
+      "peak": 38174560256,
+      "rank": 0
+    }
+  },
+  {
+    "n": 4096,
+    "output": 260,
+    "reason": "stop",
+    "answer": true,
+    "cold": true,
+    "ok": true,
+    "ttft": 3.942880392074585,
+    "span": 16.539339039474726,
+    "prompt": "76087af06a4725d950479d98edafac77561463298822a7f0ee83ab169cee99a0",
+    "tokens": "2ededb158cc828347719f7ed37b3652ead1fd21123726d187aa1b98412e811d9",
+    "stats": {
+      "graph": true,
+      "prefill": 3,
+      "waves": 2565,
+      "slot": 4354,
+      "length": 4355,
+      "peak": 28553378304,
+      "rank": 0
+    }
+  },
+  {
+    "n": 81920,
+    "output": 2048,
+    "reason": "length",
+    "answer": true,
+    "cold": true,
+    "ok": true,
+    "ttft": 89.74565291404724,
+    "span": 130.5172291751951,
+    "prompt": "eb107f5cad32ca0a6346d7c5977e387f2c49222b26537f988cf45713fba2fab2",
+    "tokens": "c3e92fdb178cd02ca7c1d785c341e53b2f99025ba16d4fbcabf964f81e6fd91b",
+    "stats": {
+      "graph": true,
+      "prefill": 4,
+      "waves": 4612,
+      "slot": 83966,
+      "length": 83967,
+      "peak": 38174560256,
+      "rank": 0
+    }
+  },
+  {
+    "n": 4096,
+    "output": 260,
+    "reason": "stop",
+    "answer": true,
+    "cold": true,
+    "ok": true,
+    "ttft": 5.4400787353515625,
+    "span": 17.315963489934802,
+    "prompt": "76087af06a4725d950479d98edafac77561463298822a7f0ee83ab169cee99a0",
+    "tokens": "2ededb158cc828347719f7ed37b3652ead1fd21123726d187aa1b98412e811d9",
+    "stats": {
+      "graph": true,
+      "prefill": 1,
+      "waves": 259,
+      "slot": 4354,
+      "length": 4355,
+      "peak": 28814434304,
+      "rank": 0
+    }
+  },
+  {
+    "n": 98304,
+    "output": 512,
+    "reason": "length",
+    "answer": true,
+    "cold": true,
+    "ok": true,
+    "ttft": 111.39417815208435,
+    "span": 34.07471591979265,
+    "prompt": "f5bf738585b19ce0de8acec5b8ad4b588ddf87bc631c7d44835880fedd0f9b22",
+    "tokens": "e0e4796ba67c1dde31c31df2019c3dea22d8aa3f00b3e2e6e3617911767fe9dc",
+    "stats": {
+      "graph": true,
+      "prefill": 2,
+      "waves": 770,
+      "slot": 98814,
+      "length": 98815,
+      "peak": 40795342848,
+      "rank": 0
+    }
+  },
+  {
+    "n": 4096,
+    "output": 260,
+    "reason": "stop",
+    "answer": true,
+    "cold": true,
+    "ok": true,
+    "ttft": 3.9503445625305176,
+    "span": 17.28403873089701,
+    "prompt": "76087af06a4725d950479d98edafac77561463298822a7f0ee83ab169cee99a0",
+    "tokens": "2ededb158cc828347719f7ed37b3652ead1fd21123726d187aa1b98412e811d9",
+    "stats": {
+      "graph": true,
+      "prefill": 3,
+      "waves": 1029,
+      "slot": 4354,
+      "length": 4355,
+      "peak": 28908875264,
+      "rank": 0
+    }
+  },
+  {
+    "n": 98304,
+    "output": 512,
+    "reason": "length",
+    "answer": true,
+    "cold": true,
+    "ok": true,
+    "ttft": 111.26429390907288,
+    "span": 34.08405202627182,
+    "prompt": "f5bf738585b19ce0de8acec5b8ad4b588ddf87bc631c7d44835880fedd0f9b22",
+    "tokens": "e0e4796ba67c1dde31c31df2019c3dea22d8aa3f00b3e2e6e3617911767fe9dc",
+    "stats": {
+      "graph": true,
+      "prefill": 4,
+      "waves": 1540,
+      "slot": 98814,
+      "length": 98815,
+      "peak": 40795342848,
+      "rank": 0
+    }
+  }
+]

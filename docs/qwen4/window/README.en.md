@@ -4,6 +4,8 @@
 
 Source only, no new image. 80K+2048 is primary; 96K+512 is experimental and opt-in. One 310P3 chip on Atlas 300I DUO, TP1, Eco W4, FP16 KV, one slot, offline text, greedy K0, thinking off, no APC or MTP. Not HTTP, concurrency, chat continuation or MRv2. Input includes the rendered template. Over-limit requests are rejected, not truncated. Reducing the output budget does not increase the input limit.
 
+[2026-12-29 independent replay](replay.md): two alternating short/full cycles per profile, separate W8 TP2 measurements, verification and release limits.
+
 ## Run from source
 
 1. Use a dedicated idle 310P3 on Linux x86-64 with rootless Podman. Tested driver 26.1.1, CANN 9.3.0.P036, vLLM 0.35.0. Build the seven library pairs in [ascend310p-kernels 53cb8385f0d956efd8856aa343c4b97911298fb9](https://github.com/Luoshu-Intelligent-Computing/ascend310p-kernels/blob/53cb8385f0d956efd8856aa343c4b97911298fb9/build/window/README.md).

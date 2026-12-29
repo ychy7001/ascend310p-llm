@@ -4,6 +4,8 @@
 
 仅发布源码，不发布新镜像。80K+2048 为主档，96K+512 为显式实验档。适用 Atlas 300I DUO 的一颗 310P3、TP1、Eco W4、FP16 KV、单槽、K0、离线文本、贪心、关闭思考、MTP 和 APC。不是 HTTP、并发、多轮或 MRv2 交付。输入含完整对话模板；超长拒绝，不截断。不要根据回答预算放宽输入上限。
 
+[2026-12-29 独立复测](replay.md)：两档各两次长短交替、首版 W8 TP2 对照、复算入口与上线限制。
+
 ## 从源码运行
 
 1. 使用已分配的空闲 310P3、Linux x86-64 和 rootless Podman。验证组合为驱动 26.1.1、CANN 9.3.0.P036、vLLM 0.35.0。按 [ascend310p-kernels 53cb8385f0d956efd8856aa343c4b97911298fb9](https://github.com/Luoshu-Intelligent-Computing/ascend310p-kernels/blob/53cb8385f0d956efd8856aa343c4b97911298fb9/build/window/README.md) 构建七对长窗库。
